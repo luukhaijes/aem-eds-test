@@ -1,0 +1,20 @@
+{
+  "variantName": "bundle-configurator",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + image + button + field + link",
+    "purpose": "Static, authorable version of the multi-step internet/TV order configurator: steps of selectable package cards with image, features and price. No order flow or API calls"
+  },
+  "contentPattern": {
+    "structure": "a single-cell row starting with a heading opens a step (heading + intro text); each following multi-cell row is one selectable option: image | details (heading, feature list, price) | optional note strip; other single-cell rows are extra step content such as add-ons or links"
+  },
+  "options": [],
+  "memberVariantIds": ["v_b251f83ce9d2"],
+  "usage": "tv-internet package configurator page (internet package, wifi extender, TV package, contract and benefits steps).",
+  "reuseGuidance": "Use for any step-by-step package chooser that should stay static. Option selection is visual only; link real ordering to the shop. Put a long FAQ that follows the configurator in its own accordion-faq block."
+}

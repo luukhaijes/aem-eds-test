@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/klantenservice",
+  "path": "klantenservice",
+  "timestamp": "2026-12-10T08:28:09.276Z",
+  "title": "Hoe kunnen we je helpen? | Klantenservice | Ziggo",
+  "template": "support-hub",
+  "blocks": [
+    "columns-media",
+    "columns-media",
+    "chat-assistant",
+    "cards-icon",
+    "cards-contact"
+  ],
+  "importScript": "03f2f150df09"
+}

@@ -1,0 +1,20 @@
+{
+  "variantName": "embed-video",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video",
+    "purpose": "Single embedded video (YouTube, Vimeo or video file) in a rounded 16:9 frame, optionally with a click-to-play poster image"
+  },
+  "contentPattern": {
+    "structure": "one cell with the video link (YouTube, Vimeo, .mp4/.webm or any embeddable URL); optionally a poster image in the same or a second cell"
+  },
+  "options": [],
+  "memberVariantIds": ["v_54086d24e1a5"],
+  "usage": "Product videos on televisie and videoland pages.",
+  "reuseGuidance": "Use for a standalone video. Add a poster image to defer loading the player until the visitor clicks."
+}

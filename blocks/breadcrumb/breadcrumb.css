@@ -1,0 +1,84 @@
+/*
+ * Source: .vfz-breadcrumb-v2 on ziggo.nl. The section margin (40px) supplies part of the
+ * source's top spacing (76px mobile, 92px desktop above the trail); the block adds the rest.
+ */
+.breadcrumb {
+  padding: 36px 0 11px;
+  color: var(--color-black);
+}
+
+.breadcrumb .breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb .breadcrumb-item {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: var(--color-ink);
+}
+
+/* chevron separator: 24px slot between crumbs */
+.breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  content: '';
+  display: block;
+  flex: 0 0 24px;
+  height: 12px;
+  background-color: var(--color-gray-600);
+  mask: url('../../icons/footer-chevron-right.svg') center / 12px 12px no-repeat;
+}
+
+.breadcrumb .breadcrumb-item a:any-link {
+  display: block;
+  color: var(--color-gray-900);
+  text-decoration: none;
+}
+
+.breadcrumb .breadcrumb-item a:hover {
+  color: var(--color-gray-900);
+  text-decoration: underline;
+}
+
+.breadcrumb .breadcrumb-item [aria-current='page'] {
+  display: block;
+  color: var(--color-ink);
+}
+
+/* home crumb: icon-only link (13 x 14), its text kept for assistive tech */
+.breadcrumb .breadcrumb-home a:any-link {
+  display: flex;
+  position: relative;
+  margin-right: 3px;
+}
+
+.breadcrumb .breadcrumb-home-icon {
+  display: block;
+  width: 13px;
+  height: 14px;
+  background-color: currentcolor;
+  mask: url('../../icons/home.svg') center / 13px 14px no-repeat;
+}
+
+.breadcrumb .breadcrumb-home-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 900px) {
+  .breadcrumb {
+    padding-top: 52px;
+  }
+}

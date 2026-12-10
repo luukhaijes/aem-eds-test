@@ -1,0 +1,182 @@
+/* Columns Question: question | pill answer buttons, centred on the strip (source: ziggo.nl) */
+.columns-question {
+  color: var(--color-white);
+}
+
+/* mobile: source strip is 8px top / 16px bottom; the dark section adds 16px */
+.columns-question:not(.dark) {
+  margin-top: -8px;
+}
+
+.columns-question .columns-question-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* question + answers: two equal columns, question right-aligned, answers left */
+.columns-question .columns-question-row:has(.columns-question-text) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.columns-question .columns-question-text {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: 25.6px;
+  text-align: right;
+}
+
+.columns-question .columns-question-text p {
+  margin: 0;
+}
+
+.columns-question .columns-question-text + .columns-question-actions {
+  padding-top: 8px;
+}
+
+.columns-question .columns-question-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.columns-question .columns-question-row:not(:has(.columns-question-text)) .columns-question-buttons {
+  justify-content: center;
+}
+
+main .columns-question a.columns-question-button:any-link {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--button-min-width);
+  height: var(--button-height-s);
+  margin: 0;
+  padding: 0 19px;
+  border: var(--button-border-width) solid var(--color-white);
+  border-radius: var(--button-radius);
+  background-color: transparent;
+  color: var(--color-white);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: var(--button-font-weight);
+  line-height: 17.5px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main .columns-question a.columns-question-button:hover,
+main .columns-question a.columns-question-button:focus-visible {
+  border-color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--dark-color);
+}
+
+.columns-question .columns-question-media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* dark: row of filled dark pill links (works on light sections) */
+main .columns-question.dark a.columns-question-button:any-link {
+  height: 36px;
+  margin-bottom: 6px;
+  padding: 8px 17px;
+  border: 0;
+  border-radius: 18px;
+  background-color: var(--dark-color);
+  color: var(--color-gray-100);
+  font-size: var(--body-font-size-m);
+  line-height: 20px;
+}
+
+main .columns-question.dark a.columns-question-button:hover,
+main .columns-question.dark a.columns-question-button:focus-visible {
+  background-color: var(--color-gray-800);
+  color: var(--color-white);
+}
+
+@media (width >= 900px) {
+  .columns-question:not(.dark) {
+    margin-top: 0;
+  }
+
+  .columns-question .columns-question-text + .columns-question-actions {
+    padding-top: 0;
+  }
+
+  .columns-question .columns-question-row:has(.columns-question-text) {
+    grid-template-columns: repeat(2, 163px);
+    justify-content: center;
+    column-gap: 32px;
+  }
+}
+
+/*
+ * dark (ziggo-sport category links): full-width strip of centred 150px dark
+ * pills, 32px above/below. Source: columns-question--dark.
+ */
+main > .section > .columns-question-wrapper:has(.columns-question.dark) {
+  max-width: none;
+  padding: 0;
+}
+
+.columns-question.dark {
+  color: var(--text-color);
+}
+
+.columns-question.dark .columns-question-row {
+  padding: 32px 0;
+}
+
+.columns-question.dark .columns-question-actions .columns-question-buttons {
+  gap: 0 7px;
+}
+
+@media (width >= 900px) {
+  main .columns-question.dark a.columns-question-button:any-link {
+    margin-bottom: 11.2px;
+  }
+}
+
+/*
+ * yes/no choice (two or more answers, e.g. homepage "Heb je al internet van
+ * Ziggo? Ja / Nee"): filled white auto-width pills, question on one line.
+ * Source: www.ziggo.nl user-identification bar (btn-light, 48px, 20px apart).
+ */
+.columns-question:not(.dark) .columns-question-row:has(.columns-question-button ~ .columns-question-button) {
+  padding: 4px 0;
+}
+
+.columns-question:not(.dark) .columns-question-row:has(.columns-question-button ~ .columns-question-button) .columns-question-buttons {
+  gap: 8px 20px;
+}
+
+main .columns-question:not(.dark) .columns-question-row:has(.columns-question-button ~ .columns-question-button) a.columns-question-button:any-link {
+  min-width: 0;
+  height: var(--button-height);
+  padding: 0 var(--button-padding);
+  border-color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-blue);
+  font-size: var(--body-font-size-m);
+  line-height: 20px;
+}
+
+@media (width >= 900px) {
+  .columns-question:not(.dark) .columns-question-row:has(.columns-question-button ~ .columns-question-button) {
+    grid-template-columns: repeat(2, minmax(163px, 1fr));
+  }
+
+  .columns-question:not(.dark) .columns-question-row:has(.columns-question-button ~ .columns-question-button) .columns-question-actions {
+    padding-left: 12px;
+  }
+}

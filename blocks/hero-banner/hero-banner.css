@@ -1,0 +1,637 @@
+/*
+ * hero-banner: source values from migration-work/design/sites/<hash>/hero-banner(--<look>)/source.json
+ * look-scoped overrides follow their base rules; specificity order is intentional.
+ */
+
+/* stylelint-disable no-descending-specificity */
+
+/* the banner bleeds to the viewport edges; its content keeps the 1200px grid */
+main .section > .hero-banner-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-orange);
+}
+
+.hero-banner .hero-banner-media {
+  line-height: 0;
+}
+
+.hero-banner .hero-banner-media picture,
+.hero-banner .hero-banner-media img,
+.hero-banner .hero-banner-media video {
+  display: block;
+  width: 100%;
+}
+
+.hero-banner .hero-banner-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  color: var(--color-white);
+}
+
+.hero-banner .hero-banner-content :is(h1, h2, h3, h4, h5, h6, p) {
+  color: inherit;
+}
+
+.hero-banner .hero-banner-content h1 {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-xxl);
+  line-height: var(--heading-line-height);
+}
+
+/* subline: a text paragraph without links (source: 22.72px / 31.2px, weight 300) */
+.hero-banner .hero-banner-content p {
+  margin: 0;
+}
+
+/*
+ * h2 subline: the h2 right after the h1 (published), or the editor box holding it
+ * (quick-edit wraps each heading in its own .prosemirror-editor, so they are no longer siblings)
+ */
+.hero-banner .hero-banner-content p:not(:has(a)),
+.hero-banner:not(.promo) .hero-banner-content h2:is(h1 + *),
+.hero-banner:not(.promo) .hero-banner-content .prosemirror-editor:has(h1) + .prosemirror-editor h2 {
+  font-size: var(--heading-sub-font-size);
+  font-weight: var(--body-font-weight);
+  line-height: var(--heading-line-height);
+}
+
+/* subline authored as an h2 under the h1 reads as body text, like the p subline */
+.hero-banner:not(.promo) .hero-banner-content h2:is(h1 + *),
+.hero-banner:not(.promo) .hero-banner-content .prosemirror-editor:has(h1) + .prosemirror-editor h2 {
+  margin: 0;
+  font-family: var(--body-font-family);
+}
+
+/* call-to-action paragraphs */
+.hero-banner .hero-banner-content p.button-wrapper {
+  margin: 16px 0 8px;
+}
+
+/* plain link (source: text-only button with leading chevron) */
+.hero-banner .hero-banner-content p:not(.button-wrapper) a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--button-height);
+  color: var(--color-navy);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--button-font-weight);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.hero-banner .hero-banner-content p:not(.button-wrapper) a:any-link::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: url("../../icons/footer-chevron-right.svg") center / contain no-repeat;
+}
+
+.hero-banner .hero-banner-content p:not(.button-wrapper) a:hover,
+.hero-banner .hero-banner-content p:not(.button-wrapper) a:focus-visible {
+  text-decoration: underline;
+}
+
+/* default look: photo on top, text below on orange (mobile) */
+.hero-banner:not(.promo, .full-background) {
+  border-radius: 0 0 24px 24px;
+}
+
+.hero-banner:not(.promo, .full-background) .hero-banner-media img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: right top;
+}
+
+.hero-banner:not(.promo, .full-background) .hero-banner-content {
+  padding: 0 20px 32px;
+}
+
+/* promo look: brand gradient, product image above the text (mobile) */
+.hero-banner.promo {
+  display: flex;
+  flex-direction: column;
+  padding: 64px 20px 32px;
+  background: var(--brand-gradient);
+}
+
+.hero-banner.promo .hero-banner-media img {
+  height: auto;
+  object-fit: cover;
+}
+
+.hero-banner.promo .hero-banner-content {
+  padding: 32px 16px 0;
+}
+
+.hero-banner.promo .hero-banner-content :is(h1, h2) {
+  margin: 8px 0;
+  font-size: var(--heading-font-size-section);
+  line-height: var(--heading-line-height);
+}
+
+/* sub heading: h3, or h2 when the title is an h1 */
+.hero-banner.promo .hero-banner-content h3,
+.hero-banner.promo .hero-banner-content:has(h1) h2 {
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-size: var(--heading-sub-font-size);
+  font-weight: var(--body-font-weight);
+  line-height: var(--heading-line-height);
+}
+
+.hero-banner.promo .hero-banner-content ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-banner.promo .hero-banner-content li {
+  display: flex;
+  gap: 4px;
+  color: var(--color-navy);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: 24px;
+}
+
+/* check icon */
+.hero-banner.promo .hero-banner-content li::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13.5l4 4 10-10' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.hero-banner.promo .hero-banner-content p.button-wrapper a.button:any-link,
+.hero-banner.promo .hero-banner-content p:not(.button-wrapper) a:any-link {
+  width: 100%;
+}
+
+.hero-banner.promo .hero-banner-content p:not(.button-wrapper):has(a) {
+  margin: 0 0 8px;
+}
+
+/*
+ * promo, two-column look (homepage "Switch en scoor", ziggo-sport "UEFA"):
+ * promos without a check list; image on top on mobile (32px 20px), on desktop two
+ * 584px cells with 16px gutters (text at x=152, image at x=736 on 1440).
+ */
+.hero-banner.promo:not(:has(ul)) {
+  padding: 32px 20px 24px;
+}
+
+.hero-banner.promo:not(:has(ul)) .hero-banner-content {
+  padding: 0;
+}
+
+.hero-banner.promo:not(:has(ul)) .hero-banner-content p.button-wrapper {
+  margin: 8px 0;
+}
+
+/* page-top promo (h1 title): 28.83px / 48.8px headline, sub line 16px above the CTAs */
+.hero-banner.promo .hero-banner-content h1 {
+  margin: 8px 0 16px;
+  font-size: var(--heading-font-size-xl);
+}
+
+.hero-banner.promo:has(h1) .hero-banner-content p:not(:has(a)) {
+  margin-bottom: 16px;
+}
+
+/* content promo (h2 title + lead text): navy 20px / 32px lead, rounded image, CTAs keep their width */
+.hero-banner.promo:not(:has(h1, ul)) .hero-banner-content p:not(:has(a)) {
+  margin: 0 0 16px;
+  color: var(--color-navy);
+  font-size: 20px;
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+}
+
+.hero-banner.promo:not(:has(h1, ul)) .hero-banner-media img {
+  border-radius: 24px;
+}
+
+.hero-banner.promo:not(:has(h1, ul)) .hero-banner-content p.button-wrapper a.button:any-link,
+.hero-banner.promo:not(:has(h1, ul)) .hero-banner-content p:not(.button-wrapper) a:any-link {
+  width: auto;
+}
+
+/*
+ * full-background (homepage Priority banner): video above the text on mobile,
+ * full-bleed behind it on desktop, no overlay. Without media the dark section shows through.
+ */
+.hero-banner.full-background {
+  background-color: transparent;
+}
+
+/* outside a dark section the banner keeps its own dark surface for the white text */
+main .section:not(.dark) .hero-banner.full-background {
+  background-color: var(--dark-color);
+}
+
+.hero-banner.full-background .hero-banner-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.hero-banner.full-background .hero-banner-media picture,
+.hero-banner.full-background .hero-banner-media img,
+.hero-banner.full-background .hero-banner-media video {
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner.full-background .hero-banner-content {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.hero-banner.full-background .hero-banner-content h2 {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-section);
+  line-height: var(--heading-line-height);
+}
+
+.hero-banner.full-background .hero-banner-content h3 {
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: var(--heading-line-height);
+}
+
+/* plain CTA link renders as the source's white pill with blue text */
+.hero-banner.full-background .hero-banner-content p:not(.button-wrapper) a:any-link {
+  box-sizing: border-box;
+  min-width: var(--button-min-width);
+  padding: 0 var(--button-padding);
+  border-radius: var(--button-radius);
+  background-color: var(--color-white);
+  color: var(--color-blue);
+  line-height: 20px;
+}
+
+.hero-banner.full-background .hero-banner-content p:not(.button-wrapper) a:any-link::before {
+  content: none;
+}
+
+.hero-banner.full-background .hero-banner-content p:not(.button-wrapper) a:hover,
+.hero-banner.full-background .hero-banner-content p:not(.button-wrapper) a:focus-visible {
+  background-color: var(--color-gray-100);
+  text-decoration: none;
+}
+
+.hero-banner .hero-banner-video-toggle {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.hero-banner .hero-banner-video-toggle::before,
+.hero-banner .hero-banner-video-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  background-color: currentcolor;
+  transform: translateY(-50%);
+}
+
+.hero-banner .hero-banner-video-toggle::before {
+  left: 19px;
+}
+
+.hero-banner .hero-banner-video-toggle::after {
+  right: 19px;
+}
+
+.hero-banner .hero-banner-video-toggle.is-paused::before {
+  left: 19px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid currentcolor;
+  background: none;
+}
+
+.hero-banner .hero-banner-video-toggle.is-paused::after {
+  display: none;
+}
+
+/* play/pause: navy 48px disc with a white icon */
+.hero-banner.full-background .hero-banner-video-toggle {
+  right: 20px;
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+@media (width >= 900px) {
+  /* default look: full-bleed background image, text vertically centred (60vh) */
+  .hero-banner:not(.promo, .full-background) {
+    display: flex;
+    align-items: center;
+    min-height: 60vh;
+    border-radius: 0;
+  }
+
+  .hero-banner:not(.promo, .full-background) .hero-banner-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-banner:not(.promo, .full-background) .hero-banner-media picture,
+  .hero-banner:not(.promo, .full-background) .hero-banner-media img {
+    height: 100%;
+  }
+
+  .hero-banner:not(.promo, .full-background) .hero-banner-media img {
+    aspect-ratio: auto;
+    object-position: center top;
+  }
+
+  .hero-banner:not(.promo, .full-background) .hero-banner-content {
+    width: 100%;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 0 32px 32px;
+  }
+
+  .hero-banner:not(.promo, .full-background) .hero-banner-content :is(h1, p) {
+    max-width: 455px;
+  }
+
+  /* promo look: text left, product image right on the 1136px content grid */
+  .hero-banner.promo {
+    display: grid;
+    grid-template-columns: minmax(8px, 1fr) minmax(0, 568px) minmax(0, 568px) minmax(8px, 1fr);
+    align-items: center;
+    padding: 72px 0 40px;
+  }
+
+  .hero-banner.promo .hero-banner-content {
+    grid-area: 1 / 2;
+    padding: 0 40px 0 24px;
+  }
+
+  .hero-banner.promo .hero-banner-media {
+    grid-area: 1 / 3;
+    padding: 0 25px 0 40px;
+  }
+
+  .hero-banner.promo .hero-banner-content h3,
+  .hero-banner.promo .hero-banner-content:has(h1) h2 {
+    margin-bottom: 24px;
+  }
+
+  /* CTAs sit side by side */
+  .hero-banner.promo .hero-banner-content p:has(> a:only-child) {
+    display: inline-block;
+    margin: 16px 23px 8px 0;
+    vertical-align: top;
+  }
+
+  .hero-banner.promo .hero-banner-content p.button-wrapper a.button:any-link,
+  .hero-banner.promo .hero-banner-content p:not(.button-wrapper) a:any-link {
+    width: auto;
+  }
+
+  .hero-banner.promo:not(:has(ul)) {
+    grid-template-columns: minmax(8px, 1fr) minmax(0, 584px) minmax(0, 584px) minmax(8px, 1fr);
+    padding: 32px 0;
+  }
+
+  .hero-banner.promo:not(:has(ul)) .hero-banner-content,
+  .hero-banner.promo:not(:has(ul)) .hero-banner-media {
+    padding: 0 16px;
+  }
+
+  .hero-banner.promo:not(:has(ul)) .hero-banner-content p.button-wrapper {
+    margin: 16px 23px 8px 0;
+  }
+
+  /* page-top promo fills 60vh like the default hero */
+  .hero-banner.promo:has(h1) {
+    min-height: 60vh;
+  }
+
+  .hero-banner.promo:not(:has(h1, ul)) .hero-banner-content h2 {
+    margin-top: 16px;
+  }
+
+  .hero-banner.promo:not(:has(h1, ul)) .hero-banner-content p:not(:has(a)) {
+    margin-bottom: 8px;
+  }
+
+  /* full-background: media behind the text, content vertically centred in 720px */
+  .hero-banner.full-background {
+    display: flex;
+    align-items: center;
+    min-height: 720px;
+  }
+
+  .hero-banner.full-background .hero-banner-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero-banner.full-background .hero-banner-content {
+    padding: 64px 32px;
+  }
+
+  .hero-banner.full-background .hero-banner-content :is(h2, h3, p) {
+    max-width: 552px;
+  }
+
+  .hero-banner.full-background .hero-banner-content h3 {
+    margin-bottom: 24px;
+  }
+
+  /* toggle aligns with the right edge of the 1136px content column */
+  .hero-banner.full-background .hero-banner-video-toggle {
+    right: max(32px, calc((100% - 1136px) / 2));
+  }
+}
+
+/* badge image above the title (source umlaut badge: 140x28 mobile, 230x46 desktop) */
+.hero-banner:not(.promo) .hero-banner-content p:has(> picture:only-child) {
+  margin-bottom: 16px;
+}
+
+.hero-banner:not(.promo) .hero-banner-content p > picture:only-child img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 28px;
+}
+
+@media (width >= 900px) {
+  .hero-banner:not(.promo) .hero-banner-content p > picture:only-child img {
+    height: 46px;
+  }
+}
+
+/*
+ * default look with a vector illustration as media (aanbiedingen rocket svg): a 40% band
+ * (source: 320px mobile / 360px desktop) with the illustration filling it, anchored right top
+ * like the source background (cover, 100% 0); title 28.83px / 48.8px. Photo heroes are unaffected.
+ */
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) {
+  display: flex;
+  align-items: flex-end;
+  min-height: 320px;
+}
+
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-media picture,
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-media img {
+  height: 100%;
+}
+
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-media img {
+  aspect-ratio: auto;
+  object-position: right top;
+}
+
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-content {
+  width: 100%;
+}
+
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-content h1 {
+  margin: 16px 0 8px;
+  font-size: var(--heading-font-size-xl);
+}
+
+.hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-content p.button-wrapper {
+  margin: 16px 0;
+}
+
+/*
+ * promo boxed (wifigarantie "#deal" panel): solid orange 24px-radius panel on the page, not
+ * full-bleed. Mobile: 335px panel, image, footnote right-aligned under it, then the text.
+ * Desktop: 1136px panel, two 520px columns (32px gap), footnote under the image at the bottom right.
+ */
+.hero-banner.promo.boxed {
+  margin: 32px 20px;
+  padding: 0 24px;
+  border-radius: 24px;
+  background: var(--color-orange);
+}
+
+/* room under the image for the footnote line (25.6px + 16px) */
+.hero-banner.promo.boxed .hero-banner-media {
+  padding-bottom: 41.6px;
+}
+
+.hero-banner.promo.boxed .hero-banner-content {
+  padding: 16px 0;
+}
+
+.hero-banner.promo.boxed .hero-banner-content h2 {
+  margin: 8px 0 0;
+}
+
+.hero-banner.promo.boxed .hero-banner-content ul {
+  margin: 0 0 16px;
+}
+
+/* source CTA margin (8px) adds to the list's 16px instead of collapsing: 24px above it */
+.hero-banner.promo.boxed .hero-banner-content p.button-wrapper {
+  margin: 24px 0 8px;
+}
+
+.hero-banner.promo.boxed .hero-banner-content p.button-wrapper a.button:any-link {
+  width: auto;
+}
+
+/* footnote "Bij een 2-jarig abonnement": navy 12px legal text in a 25.6px line, right-aligned */
+.hero-banner.promo.boxed .hero-banner-content p:not(:has(a, picture)) {
+  position: absolute;
+  inset: -41.6px 0 auto;
+  margin: 0;
+  color: var(--color-navy);
+  font-size: var(--body-font-size-xs);
+  font-weight: var(--body-font-weight);
+  line-height: 25.6px;
+  text-align: right;
+}
+
+@media (width >= 900px) {
+  .hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) {
+    align-items: center;
+    min-height: 360px;
+  }
+
+  .hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-content h1 {
+    margin-top: 24px;
+  }
+
+  .hero-banner:not(.promo, .full-background):has(.hero-banner-media img:is([src*="fmt=svg"], [src$=".svg"])) .hero-banner-content p.button-wrapper {
+    margin-bottom: 24px;
+  }
+
+  .hero-banner.promo.boxed {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    width: min(1136px, 100% - 64px);
+    margin: 32px auto;
+    padding: 0 32px;
+  }
+
+  /* the footnote is placed against the panel, so the content box is not its anchor */
+  .hero-banner.promo.boxed .hero-banner-content {
+    position: static;
+    grid-area: 1 / 1;
+    padding: 24px 0;
+  }
+
+  .hero-banner.promo.boxed .hero-banner-media {
+    grid-area: 1 / 2;
+    align-self: start;
+    padding: 0 0 41.6px;
+  }
+
+  .hero-banner.promo.boxed .hero-banner-content p.button-wrapper {
+    display: block;
+    margin: 32px 0 8px;
+  }
+
+  .hero-banner.promo.boxed .hero-banner-content p:not(:has(a, picture)) {
+    inset: auto 32px 16px calc(50% + 16px);
+  }
+}

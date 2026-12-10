@@ -1,0 +1,23 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "heading + link",
+    "purpose": "Page-top banner with headline, subline and call-to-action buttons over a background image, beside a product image (promo) or over a full-bleed photo/video (full-background)"
+  },
+  "contentPattern": {
+    "structure": "two cells (same or separate rows): media (image, or a link to an .mp4/.webm background video) | content (heading, subline, optional checklist, button links)"
+  },
+  "options": [
+    { "class": "promo", "label": "Promo" },
+    { "class": "full-background", "label": "Full Background" }
+  ],
+  "memberVariantIds": ["v_3ddc6025fe4c", "v_3ddc6025fe4c-1", "v_8c12a55496f9", "v_f6db99adb745"],
+  "usage": "Page heroes on aanbiedingen, entertainment, smartwifi, televisie, ziggo-sport and tv-internet; promo heroes on home, ziggo-sport, wifigarantie and aanbiedingen; full-background video hero (Priority) on home.",
+  "reuseGuidance": "Default for a headline banner with a decorative background. promo when a product image should sit beside the text; full-background for a full-bleed photo or muted background video (a pause button is added)."
+}

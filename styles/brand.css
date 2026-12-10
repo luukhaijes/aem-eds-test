@@ -1,0 +1,96 @@
+/*
+ * Ziggo brand tokens (source: https://www.ziggo.nl, computed styles).
+ * Raw extraction: migration-work/brand.json
+ */
+
+:root {
+  /* palette */
+  --color-orange: #ff5f00;
+  --color-orange-deep: #ff4608;
+  --color-orange-warm: #f7931e;
+  --color-blue: #001489;
+  --color-blue-light: #022c91;
+  --color-blue-dark: #00136f;
+  --color-navy: #01125d;
+  --color-navy-dark: #021148;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-ink: #1c1f21;
+  --color-gray-100: #f1f2f3;
+  --color-gray-200: #d9dbde;
+  --color-gray-300: #c1c5c8;
+  --color-gray-400: #a9aeb2;
+  --color-gray-500: #8d949a;
+  --color-gray-600: #757e84;
+  --color-gray-700: #60676c;
+  --color-gray-800: #4a4f54;
+  --color-gray-900: #323639;
+  --brand-gradient: linear-gradient(90deg, var(--color-orange-deep) 0%, var(--color-orange) 70%, var(--color-orange-warm));
+
+  /* semantic colors */
+  --background-color: var(--color-white);
+  --text-color: var(--color-black);
+  --heading-accent-color: var(--color-orange);
+  --link-color: var(--color-blue);
+  --link-hover-color: var(--color-blue);
+  --light-color: var(--color-gray-100);
+  --dark-color: var(--color-gray-900);
+  --focus-ring-color: var(--color-orange);
+
+  /*
+   * fonts: Ziggo Headline / Vodafone Ziggo text are proprietary and not on
+   * Typekit or Google Fonts; same stacks as the header and footer blocks.
+   */
+  --body-font-family: "Vodafone Ziggo text", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --heading-font-family: "Ziggo Headline", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --body-font-weight: 300;
+  --heading-font-weight: 700;
+  --strong-font-weight: 600;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+  --body-line-height: 1.6;
+
+  /* heading sizes (mobile, below 1024px) */
+  --heading-font-size-xxl: 32.32px;
+  --heading-font-size-xl: 28.83px;
+  --heading-font-size-l: 22.78px;
+  --heading-font-size-m: 20.26px;
+  --heading-font-size-s: 18.5px;
+  --heading-font-size-xs: 16px;
+  --heading-font-size-section: 25.6px;
+  --heading-sub-font-size: 22.72px;
+  --heading-line-height: 1.1;
+
+  /* buttons */
+  --button-height: 48px;
+  --button-height-s: 40px;
+  --button-padding: 20px;
+  --button-radius: 40px;
+  --button-min-width: 150px;
+  --button-font-weight: 600;
+  --button-border-width: 2px;
+
+  /* spacing */
+  --content-max-width: 1200px;
+  --section-spacing: 40px;
+  --link-underline-offset: 5px;
+
+  /* header: 40px utility bar + 72px nav */
+  --nav-height: 112px;
+}
+
+@media (width >= 1024px) {
+  :root {
+    --heading-font-size-xxl: 61.04px;
+    --heading-font-size-xl: 48.8px;
+    --heading-font-size-l: 31.2px;
+    --heading-font-size-m: 25.008px;
+    --heading-font-size-s: 20px;
+    --heading-font-size-xs: 16px;
+    --heading-font-size-section: 39.04px;
+    --heading-sub-font-size: 31.2px;
+  }
+}

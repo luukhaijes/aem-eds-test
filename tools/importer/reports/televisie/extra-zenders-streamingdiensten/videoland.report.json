@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/televisie/extra-zenders-streamingdiensten/videoland",
+  "path": "televisie/extra-zenders-streamingdiensten/videoland",
+  "timestamp": "2026-12-10T08:27:47.407Z",
+  "title": "Videoland op je Mediabox | De beste films en series | Ziggo",
+  "template": "product-detail",
+  "blocks": [
+    "breadcrumb",
+    "columns-media",
+    "cards-contact",
+    "accordion-faq",
+    "embed-video",
+    "cards-teaser",
+    "cards-pricing",
+    "cards-pricing",
+    "hero-banner"
+  ],
+  "importScript": "2431fffb3f4e"
+}

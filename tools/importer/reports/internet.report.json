@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/internet",
+  "path": "internet",
+  "timestamp": "2026-12-10T08:26:58.636Z",
+  "title": "Internet van Ziggo | Vergelijk Internet Abonnement | Ziggo",
+  "template": "category-landing",
+  "blocks": [
+    "columns-question",
+    "cards-teaser",
+    "cards-pricing",
+    "cards-icon",
+    "cards-icon",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "cards-contact",
+    "availability-check",
+    "accordion-faq",
+    "hero-banner"
+  ],
+  "importScript": "9b866a4a1b38"
+}

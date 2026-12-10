@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/tv-internet",
+  "path": "tv-internet",
+  "timestamp": "2026-12-10T08:28:34.708Z",
+  "title": "Internet en TV Abonnement – Vergelijk Internet & TV | Ziggo",
+  "template": "bundle-configurator",
+  "blocks": [
+    "hero-banner",
+    "availability-check",
+    "bundle-configurator",
+    "cards-icon"
+  ],
+  "importScript": "90c7d943320b"
+}

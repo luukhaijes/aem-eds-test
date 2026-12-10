@@ -1,0 +1,147 @@
+/*
+ * chat-assistant: values from the ziggo.nl/klantenservice capture
+ * (migration-work/design/sites/.../chat-assistant, vfz-conversational-ai-form).
+ * The white card around it (shared with the columns-media.light greeting) is a
+ * section layout in styles/styles.css.
+ */
+.chat-assistant {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-gray-900);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.chat-assistant .chat-assistant-intro {
+  align-self: flex-start;
+  margin-top: 8px;
+  line-height: 22.4px;
+}
+
+.chat-assistant .chat-assistant-intro :is(p, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.chat-assistant .chat-assistant-intro strong {
+  font-weight: 700;
+}
+
+.chat-assistant .chat-assistant-form {
+  display: flex;
+  margin: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-assistant .chat-assistant-label,
+.chat-assistant .chat-assistant-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chat-assistant .chat-assistant-input {
+  flex: 1 1 calc(100% - 60px);
+  min-width: 0;
+  box-sizing: border-box;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: 6px;
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+  font: inherit;
+}
+
+.chat-assistant .chat-assistant-input::placeholder {
+  color: var(--color-gray-600);
+  opacity: 1;
+}
+
+.chat-assistant .chat-assistant-input:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 0;
+}
+
+/* reset: outline circle (btn-outline-primary, 1px) */
+.chat-assistant .chat-assistant-clear {
+  position: relative;
+  flex: 0 0 48px;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0 15px;
+  border: 1px solid var(--color-navy);
+  border-radius: 64px;
+  background: transparent;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.chat-assistant .chat-assistant-clear::before,
+.chat-assistant .chat-assistant-clear::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1.5px;
+  background-color: currentcolor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.chat-assistant .chat-assistant-clear::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.chat-assistant .chat-assistant-clear:disabled {
+  border-color: var(--color-gray-300);
+  color: var(--color-gray-300);
+  cursor: default;
+}
+
+/* submit: primary pill (global button.button.primary), borderless as on the source */
+.chat-assistant button.chat-assistant-submit {
+  flex: 1 1 100%;
+  gap: 8px;
+  margin: 0;
+  padding: 0 20px;
+  border-width: 0;
+  line-height: 20px;
+}
+
+.chat-assistant button.chat-assistant-submit.button:disabled {
+  border-color: transparent;
+}
+
+.chat-assistant .chat-assistant-submit svg {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+@media (width >= 600px) {
+  .chat-assistant .chat-assistant-form {
+    flex-wrap: nowrap;
+  }
+
+  .chat-assistant .chat-assistant-input {
+    flex-basis: auto;
+  }
+
+  .chat-assistant button.chat-assistant-submit {
+    flex: 0 0 auto;
+  }
+}

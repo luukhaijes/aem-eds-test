@@ -1,0 +1,638 @@
+/*
+ * Cards Pricing
+ * Source: ziggo.nl/televisie (#pakketten) plan cards, computed styles in
+ * migration-work/design/sites/.../cards-pricing/source.json.
+ * Default look: white cards, bottom-aligned, optional "Meest gekozen" ribbon.
+ * Priced plan cards (.cards-pricing-card-priced) are centred with dividers.
+ */
+
+.cards-pricing {
+  --cards-pricing-space: 16px;
+  --cards-pricing-gap: 16px;
+  --cards-pricing-divider: 1px solid var(--color-gray-300);
+  --cards-pricing-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 12.5l5.5 5.5L20.5 6.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cards-pricing-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 5.5l13 13M18.5 5.5l-13 13' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  color: var(--color-black);
+}
+
+.cards-pricing .cards-pricing-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--cards-pricing-gap);
+  margin: 0;
+  padding: var(--cards-pricing-space) 0 0;
+  list-style: none;
+}
+
+/* card */
+.cards-pricing .cards-pricing-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--color-white);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+}
+
+/* ribbon ("Meest gekozen") */
+.cards-pricing .cards-pricing-card-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background-color: #eff2f7;
+  color: var(--color-blue);
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.cards-pricing .cards-pricing-card-ribbon:not(:has(p)) {
+  padding: 6px 16px;
+}
+
+.cards-pricing .cards-pricing-card-priced .cards-pricing-card-ribbon {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  font-size: var(--body-font-size-s);
+}
+
+.cards-pricing .cards-pricing-card-ribbon p {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 6px 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* image */
+.cards-pricing .cards-pricing-card-image picture,
+.cards-pricing .cards-pricing-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* body */
+.cards-pricing .cards-pricing-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--cards-pricing-space);
+}
+
+.cards-pricing .cards-pricing-card-body h2,
+.cards-pricing .cards-pricing-card-body h3,
+.cards-pricing .cards-pricing-card-body h4,
+.cards-pricing .cards-pricing-card-body h5,
+.cards-pricing .cards-pricing-card-body h6 {
+  margin: 0 0 16px;
+  color: var(--color-ink);
+  font-size: var(--heading-font-size-s);
+}
+
+.cards-pricing .cards-pricing-card-body p {
+  margin: 0 0 16px;
+  color: var(--color-ink);
+}
+
+/* feature list: check icon, or a cross for not-included (<del>) items */
+.cards-pricing .cards-pricing-card-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-pricing .cards-pricing-card-body li {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 2px 0 2px 28px;
+  color: var(--color-gray-800);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.cards-pricing .cards-pricing-card-body li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background-color: currentcolor;
+  mask: var(--cards-pricing-icon-check) center / contain no-repeat;
+}
+
+.cards-pricing .cards-pricing-card-body li:has(del) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.cards-pricing .cards-pricing-card-body li:has(del)::before {
+  top: 2px;
+  mask-image: var(--cards-pricing-icon-close);
+}
+
+.cards-pricing .cards-pricing-card-body del,
+.cards-pricing .cards-pricing-card-body s {
+  display: inline-block;
+  color: inherit;
+  text-decoration-line: line-through;
+}
+
+/*
+ * Included feature with an icon (`:icon-name:`): the orange 20px brand icon replaces the
+ * check mark in the same 28px slot, text gets the dotted tooltip-trigger underline
+ * (source z-usp-list__usp: icon 20px at 0/4px, text at 28px, underline dotted, offset 4px).
+ */
+.cards-pricing .cards-pricing-card-body li:has(.icon)::before {
+  content: none;
+}
+
+.cards-pricing .cards-pricing-card-body li .icon {
+  display: flex;
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.cards-pricing .cards-pricing-card-body li:has(.icon) {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+/* plan cards without a price: black name; 3-up plan comparison uses the larger name */
+.cards-pricing:not(.horizontal, .with-image) .cards-pricing-card:not(.cards-pricing-card-priced) .cards-pricing-card-body :is(h2, h3, h4, h5, h6) {
+  color: var(--color-black);
+}
+
+.cards-pricing:not(.horizontal, .with-image) .cards-pricing-cards:not(:has(.cards-pricing-card:nth-child(4))) .cards-pricing-card:not(.cards-pricing-card-priced) .cards-pricing-card-body :is(h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-m);
+}
+
+/* priced plan card: orange centred name, dividers around the list, large price */
+.cards-pricing .cards-pricing-card-priced h2,
+.cards-pricing .cards-pricing-card-priced h3,
+.cards-pricing .cards-pricing-card-priced h4,
+.cards-pricing .cards-pricing-card-priced h5,
+.cards-pricing .cards-pricing-card-priced h6 {
+  color: var(--color-orange);
+  font-size: var(--heading-font-size-l);
+  text-align: center;
+}
+
+.cards-pricing .cards-pricing-card-priced .cards-pricing-card-body ul {
+  padding: var(--cards-pricing-space) 0;
+  border-top: var(--cards-pricing-divider);
+  border-bottom: var(--cards-pricing-divider);
+}
+
+.cards-pricing .cards-pricing-card-price {
+  margin-top: var(--cards-pricing-space);
+}
+
+.cards-pricing .cards-pricing-card-priced .cards-pricing-card-price {
+  margin: var(--cards-pricing-space) 0 16px;
+  color: var(--color-ink);
+  font-size: var(--body-font-size-m);
+  font-weight: 300;
+  line-height: var(--body-line-height);
+  text-align: center;
+}
+
+.cards-pricing .cards-pricing-card-priced .cards-pricing-card-price strong {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+}
+
+/* actions */
+.cards-pricing .cards-pricing-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: var(--cards-pricing-space);
+}
+
+.cards-pricing .cards-pricing-card-priced .cards-pricing-card-actions {
+  justify-content: center;
+  margin: 0 0 8px;
+  padding-top: 0;
+}
+
+.cards-pricing .cards-pricing-card-actions p,
+.cards-pricing .cards-pricing-card-actions .button-wrapper {
+  margin: 0;
+}
+
+/* plain links in the actions area render as outline pills with an arrow (internet plans) */
+main .cards-pricing:not(.horizontal) .cards-pricing-card-actions a:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: var(--button-min-width);
+  height: var(--button-height);
+  margin: 0;
+  border: var(--button-border-width) solid var(--color-navy);
+  border-radius: var(--button-radius);
+  padding: 0 calc(var(--button-padding) - var(--button-border-width));
+  background-color: transparent;
+  color: var(--color-navy);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--button-font-weight);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main .cards-pricing:not(.horizontal) .cards-pricing-card-actions a:hover,
+main .cards-pricing:not(.horizontal) .cards-pricing-card-actions a:focus-visible {
+  border-color: var(--color-blue-dark);
+  color: var(--color-blue-dark);
+}
+
+main .cards-pricing:not(.horizontal) .cards-pricing-card-actions a.button.primary:any-link {
+  border-color: var(--color-blue);
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+main .cards-pricing:not(.horizontal) .cards-pricing-card-actions a.button.primary:hover,
+main .cards-pricing:not(.horizontal) .cards-pricing-card-actions a.button.primary:focus-visible {
+  border-color: var(--color-blue-light);
+  background-color: var(--color-blue-light);
+  color: var(--color-white);
+}
+
+/* non-priced plan cards (internet): small pills with an arrow */
+main .cards-pricing:not(.horizontal, .with-image) .cards-pricing-card:not(.cards-pricing-card-priced) .cards-pricing-card-actions a:any-link {
+  height: var(--button-height-s);
+}
+
+main .cards-pricing:not(.horizontal, .with-image) .cards-pricing-card:not(.cards-pricing-card-priced) .cards-pricing-card-actions a::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: url("../../icons/nav-arrow-right.svg") center / contain no-repeat;
+}
+
+/*
+ * with-image: grey bordered card, photo on top, badges under the name,
+ * centred price and full-width stacked buttons pinned to the bottom
+ * (source: ziggo.nl/televisie/ziggo-sport #sportpakketten).
+ */
+.cards-pricing.with-image {
+  --cards-pricing-inset: 44px;
+  --cards-pricing-actions-inset: 0;
+  --cards-pricing-actions-gap: 8px;
+  --cards-pricing-actions-bottom: 16px;
+  --cards-pricing-list-space: 8px;
+
+  color: var(--color-ink);
+}
+
+.cards-pricing.with-image .cards-pricing-cards {
+  align-items: stretch;
+  padding: 8px 0;
+}
+
+.cards-pricing.with-image .cards-pricing-card {
+  border: 1px solid var(--color-gray-400);
+  background-color: var(--color-gray-100);
+  box-shadow: none;
+}
+
+.cards-pricing.with-image .cards-pricing-card-image {
+  aspect-ratio: 16 / 9;
+}
+
+.cards-pricing.with-image .cards-pricing-card .cards-pricing-card-body {
+  padding: 0 var(--cards-pricing-inset);
+}
+
+.cards-pricing.with-image .cards-pricing-card-body h2,
+.cards-pricing.with-image .cards-pricing-card-body h3,
+.cards-pricing.with-image .cards-pricing-card-body h4,
+.cards-pricing.with-image .cards-pricing-card-body h5,
+.cards-pricing.with-image .cards-pricing-card-body h6 {
+  margin: 16px 0 8px;
+  color: var(--color-ink);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+}
+
+/* badges: dark promo label, orange alternate for <em> text */
+.cards-pricing.with-image .cards-pricing-card-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cards-pricing.with-image .cards-pricing-card-badges p,
+.cards-pricing.with-image .cards-pricing-card-badges:not(:has(p)) {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border-radius: 4px;
+  padding: 6px 8px;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.cards-pricing.with-image .cards-pricing-card-badges p:has(em),
+.cards-pricing.with-image .cards-pricing-card-badges:not(:has(p)):has(em) {
+  background-color: var(--color-orange);
+  color: var(--color-black);
+}
+
+.cards-pricing.with-image .cards-pricing-card-badges em {
+  font-style: normal;
+}
+
+/* "Van ~~16,95~~ voor 8,47 per maand" */
+.cards-pricing.with-image .cards-pricing-card-body p:not(.cards-pricing-card-price, .button-wrapper, .cards-pricing-card-badges p) {
+  margin: 8px 0 16px;
+  color: var(--color-ink);
+  font-size: var(--body-font-size-m);
+  font-weight: 700;
+  line-height: var(--body-line-height);
+}
+
+.cards-pricing.with-image .cards-pricing-card-body del,
+.cards-pricing.with-image .cards-pricing-card-body s {
+  display: inline;
+}
+
+/* feature list: plain disc bullets */
+.cards-pricing.with-image .cards-pricing-card-body ul {
+  margin: var(--cards-pricing-list-space) 0 0;
+  padding-left: 40px;
+  list-style: disc;
+}
+
+.cards-pricing.with-image .cards-pricing-card-body li {
+  margin: 0;
+  padding: 0;
+  color: var(--color-ink);
+  font-size: var(--body-font-size-m);
+  font-weight: 300;
+  line-height: 24px;
+}
+
+.cards-pricing.with-image .cards-pricing-card-body li::before {
+  content: none;
+}
+
+.cards-pricing.with-image .cards-pricing-card-body li .icon {
+  display: inline-flex;
+  position: static;
+  margin-right: 8px;
+  vertical-align: -4px;
+}
+
+/* price pinned above the buttons */
+.cards-pricing.with-image .cards-pricing-card-price {
+  margin: auto 0 20px;
+  padding-top: 32px;
+  color: var(--color-ink);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+  text-align: center;
+}
+
+.cards-pricing.with-image .cards-pricing-card-price strong {
+  font-weight: inherit;
+}
+
+.cards-pricing.with-image .cards-pricing-card-actions {
+  flex-flow: column nowrap;
+  gap: var(--cards-pricing-actions-gap);
+  margin: 0;
+  padding: 0 var(--cards-pricing-actions-inset) var(--cards-pricing-actions-bottom);
+}
+
+main .cards-pricing.with-image .cards-pricing-card-actions a.button:any-link {
+  width: 100%;
+  min-width: 0;
+}
+
+/* "Meer info": large outline pill with an info icon */
+main .cards-pricing.with-image .cards-pricing-card-actions a.button.secondary:any-link {
+  height: 56px;
+  padding: 0 31px;
+  font-size: 20px;
+  line-height: 25px;
+}
+
+main .cards-pricing.with-image .cards-pricing-card-actions a.button.secondary::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.25'/%3E%3Cpath d='M12 11v6'/%3E%3Ccircle cx='12' cy='7.75' r='.5' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/*
+ * horizontal: full-height 2:3 logo left; promo badge, name, price and text links
+ * vertically centred beside it (source: ziggo.nl/televisie/extra-zenders-streamingdiensten/
+ * videoland #tv-apps). Grid rows "1fr auto auto 1fr" centre badge + body as one group.
+ */
+.cards-pricing.horizontal {
+  --cards-pricing-gap: 32px;
+  --cards-pricing-logo-gap: 20px;
+
+  color: var(--color-ink);
+}
+
+.cards-pricing.horizontal .cards-pricing-cards {
+  align-items: start;
+  padding: 0 0 32px;
+}
+
+.cards-pricing.horizontal .cards-pricing-card {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--cards-pricing-logo-gap);
+}
+
+.cards-pricing.horizontal .cards-pricing-card-image {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: stretch;
+}
+
+.cards-pricing.horizontal .cards-pricing-card-image img {
+  object-fit: fill;
+}
+
+/* promo badge ("Eerste 30 dagen gratis") above the name */
+.cards-pricing.horizontal .cards-pricing-card-ribbon {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  border-radius: 4px;
+  padding: 0 8px;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  font-size: var(--body-font-size-s);
+}
+
+.cards-pricing.horizontal .cards-pricing-card-ribbon:not(:has(p)) {
+  padding: 6px 8px;
+}
+
+.cards-pricing.horizontal .cards-pricing-cards .cards-pricing-card .cards-pricing-card-body {
+  grid-column: 2;
+  grid-row: 3;
+  padding: 0;
+}
+
+.cards-pricing.horizontal .cards-pricing-card-body h2,
+.cards-pricing.horizontal .cards-pricing-card-body h3,
+.cards-pricing.horizontal .cards-pricing-card-body h4,
+.cards-pricing.horizontal .cards-pricing-card-body h5,
+.cards-pricing.horizontal .cards-pricing-card-body h6 {
+  margin: 8px 0 0;
+  color: var(--color-ink);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+}
+
+.cards-pricing.horizontal .cards-pricing-card-price {
+  margin: 0 0 16px;
+}
+
+/* "Meer info" / "Bestellen": the global underlined text-link style, side by side */
+.cards-pricing.horizontal .cards-pricing-card-actions {
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+/*
+ * Spec-sheet plan cards: priced cards whose features are paragraphs, not a list
+ * (source: ziggo.nl/televisie/extra-zenders-streamingdiensten/videoland plans).
+ * Ink name, a divider above every feature row and the price, full-width order button.
+ */
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-body h2,
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-body h3,
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-body h4,
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-body h5,
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-body h6 {
+  margin: 24px 0 16px;
+  color: var(--color-ink);
+}
+
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-body p:not(.cards-pricing-card-price, .cards-pricing-card-actions p) {
+  margin: 0;
+  border-top: var(--cards-pricing-divider);
+  padding: 20px 0;
+}
+
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-price {
+  margin: 0 0 16px;
+  border-top: var(--cards-pricing-divider);
+  padding-top: var(--cards-pricing-space);
+}
+
+.cards-pricing .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-actions {
+  flex-direction: column;
+  margin: 8px 0 0;
+}
+
+main .cards-pricing:not(.horizontal, .with-image) .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-actions a.button:any-link {
+  width: 100%;
+}
+
+@media (width >= 900px) {
+  .cards-pricing {
+    --cards-pricing-space: 24px;
+    --cards-pricing-gap: 32px;
+  }
+
+  .cards-pricing .cards-pricing-cards {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .cards-pricing .cards-pricing-card:not(.cards-pricing-card-priced) .cards-pricing-card-body {
+    padding: 32px;
+  }
+
+  .cards-pricing.horizontal {
+    --cards-pricing-gap: 32px;
+    --cards-pricing-logo-gap: 32px;
+  }
+
+  .cards-pricing.horizontal .cards-pricing-cards {
+    padding-bottom: 40px;
+  }
+
+  .cards-pricing .cards-pricing-card-priced .cards-pricing-card-actions {
+    margin: 8px 0 16px;
+  }
+
+  .cards-pricing.with-image {
+    --cards-pricing-inset: 12px;
+    --cards-pricing-actions-inset: 24px;
+    --cards-pricing-actions-gap: 16px;
+    --cards-pricing-actions-bottom: 24px;
+    --cards-pricing-list-space: 16px;
+  }
+
+  .cards-pricing.with-image .cards-pricing-cards {
+    padding: 16px 0;
+  }
+
+  .cards-pricing.with-image .cards-pricing-card .cards-pricing-card-body {
+    padding: 0 var(--cards-pricing-inset);
+  }
+
+  .cards-pricing.with-image .cards-pricing-card-body h2,
+  .cards-pricing.with-image .cards-pricing-card-body h3,
+  .cards-pricing.with-image .cards-pricing-card-body h4,
+  .cards-pricing.with-image .cards-pricing-card-body h5,
+  .cards-pricing.with-image .cards-pricing-card-body h6 {
+    margin-top: 24px;
+  }
+
+  .cards-pricing.with-image .cards-pricing-card-price {
+    margin-bottom: 18px;
+    padding-top: 48px;
+  }
+
+  .cards-pricing .cards-pricing-cards .cards-pricing-card-priced:not(:has(ul)) .cards-pricing-card-body {
+    padding: var(--cards-pricing-space) 32px;
+  }
+}

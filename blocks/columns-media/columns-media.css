@@ -1,0 +1,523 @@
+/*
+ * columns-media: values from the ziggo.nl source captures
+ * (migration-work/design/sites/.../columns-media*). The block runs full width;
+ * each row centers its content in the source's 1136px container.
+ */
+main > .section > .columns-media-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.columns-media {
+  --columns-media-inline: 20px;
+}
+
+.columns-media .columns-media-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 32px var(--columns-media-inline);
+}
+
+.columns-media .columns-media-media {
+  order: -1;
+  line-height: 0;
+}
+
+.columns-media .columns-media-media p {
+  margin: 0;
+}
+
+.columns-media .columns-media-media picture,
+.columns-media .columns-media-media img,
+.columns-media .columns-media-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* text */
+.columns-media .columns-media-text :is(h2, h3) {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-section);
+  line-height: var(--heading-line-height);
+  color: var(--color-ink);
+}
+
+.columns-media .columns-media-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.columns-media .columns-media-text p.columns-media-note {
+  font-size: var(--body-font-size-xs);
+  line-height: 1.6;
+}
+
+/* background: orange band, icon beside white heading; text first on mobile */
+.columns-media.background .columns-media-row {
+  background: var(--brand-gradient);
+}
+
+.columns-media.background .columns-media-media {
+  order: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.columns-media.background .columns-media-media picture,
+.columns-media.background .columns-media-media img {
+  width: 98px;
+}
+
+.columns-media.background .columns-media-text :is(h2, h3) {
+  color: var(--color-white);
+}
+
+.columns-media.background .columns-media-text p {
+  font-size: 20px;
+  color: var(--color-navy);
+}
+
+.columns-media.background .columns-media-text strong {
+  font-weight: 700;
+}
+
+/* boxed: shadowed white card, logo + text, media flush at the bottom (mobile) / right */
+.columns-media.boxed {
+  display: flow-root;
+}
+
+.columns-media.boxed .columns-media-row {
+  overflow: hidden;
+  margin: 0 var(--columns-media-inline) 48px;
+  padding: 0;
+  border-radius: 24px;
+  background-color: var(--color-white);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+}
+
+.columns-media.boxed .columns-media-media {
+  order: 1;
+}
+
+.columns-media.boxed .columns-media-media img,
+.columns-media.boxed .columns-media-media video {
+  object-fit: cover;
+}
+
+.columns-media.boxed .columns-media-text {
+  padding: 16px;
+}
+
+.columns-media.boxed .columns-media-text :is(h2, h3) {
+  margin: 16px 0 8px;
+  font-size: var(--heading-font-size-l);
+  color: var(--color-gray-900);
+}
+
+.columns-media.boxed .columns-media-text p {
+  margin: 0 0 8px;
+  color: var(--color-black);
+}
+
+.columns-media.boxed .columns-media-text p.button-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.columns-media.boxed .columns-media-text p.button-wrapper a.button:any-link {
+  margin: 4px 0;
+}
+
+.columns-media.boxed .columns-media-text p.columns-media-note {
+  margin: 12px 0 8px;
+  font-size: var(--body-font-size-xs);
+}
+
+/*
+ * light: mascot illustration beside an orange greeting heading, no box, no
+ * inline padding (it sits in the klantenservice greeting card).
+ * Source: columns-media--light (img 88px / 155px, cell gutter 20px / 32px).
+ */
+.columns-media.light .columns-media-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+}
+
+.columns-media.light {
+  color: var(--color-gray-900);
+}
+
+.columns-media.light .columns-media-media {
+  flex: 0 0 88px;
+}
+
+.columns-media.light .columns-media-media img {
+  object-fit: cover;
+}
+
+.columns-media.light .columns-media-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.columns-media.light .columns-media-text :is(h2, h3) {
+  margin: 8px 0 0;
+  color: var(--heading-accent-color);
+}
+
+/* boxed logo above the heading */
+.columns-media.boxed .columns-media-text p:has(picture) {
+  margin: 0;
+  line-height: 0;
+}
+
+.columns-media.boxed .columns-media-text p:has(picture) img {
+  width: 142px;
+}
+
+@media (width >= 900px) {
+  .columns-media {
+    --columns-media-inline: max(32px, calc((100% - 1136px) / 2));
+  }
+
+  .columns-media .columns-media-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .columns-media .columns-media-row > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .columns-media .columns-media-media,
+  .columns-media.background .columns-media-media,
+  .columns-media.boxed .columns-media-media {
+    order: 0;
+  }
+
+  .columns-media.image-right .columns-media-media {
+    order: 1;
+  }
+
+  .columns-media.background .columns-media-media {
+    padding: 4px 0;
+  }
+
+  .columns-media.background .columns-media-media picture,
+  .columns-media.background .columns-media-media img {
+    width: 163px;
+  }
+
+  .columns-media.background .columns-media-text p {
+    margin-bottom: 24px;
+  }
+
+  .columns-media.boxed .columns-media-row {
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 56px;
+  }
+
+  .columns-media.boxed .columns-media-row > div {
+    box-sizing: border-box;
+    flex: 0 0 50%;
+  }
+
+  .columns-media.boxed .columns-media-text {
+    padding: 24px;
+  }
+
+  .columns-media.boxed .columns-media-text :is(h2, h3) {
+    margin-top: 24px;
+  }
+
+  .columns-media.boxed .columns-media-media picture,
+  .columns-media.boxed .columns-media-media img,
+  .columns-media.boxed .columns-media-media video {
+    height: 100%;
+  }
+
+  .columns-media.boxed .columns-media-text p:has(picture) img {
+    width: 152px;
+  }
+
+  .columns-media.light .columns-media-row {
+    gap: 32px;
+  }
+
+  .columns-media.light .columns-media-row > .columns-media-media {
+    flex: 0 0 155px;
+  }
+
+  .columns-media.light .columns-media-row > .columns-media-text {
+    flex: 1 1 auto;
+  }
+}
+
+/*
+ * boxed without a logo in the text cell (ziggo-sport "tv-gids"): padded card,
+ * contained cut-out media above the text on mobile, beside the vertically
+ * centred text on desktop. Source: columns-media--boxed-variant-v-e507a7d933f2.
+ */
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) {
+  margin: 40px var(--columns-media-inline) 32px;
+  padding: 24px 25px;
+}
+
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-media {
+  order: -1;
+}
+
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text {
+  padding: 0 4px;
+}
+
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text :is(h2, h3) {
+  margin: 8px 0;
+  font-size: var(--heading-font-size-section);
+  color: var(--color-ink);
+}
+
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text p {
+  margin: 0 0 16px;
+  color: var(--color-ink);
+}
+
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text strong {
+  font-weight: 700;
+}
+
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text p.button-wrapper,
+.columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text p.button-wrapper a.button:any-link {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) {
+    align-items: center;
+    margin: 48px var(--columns-media-inline) 31px;
+    padding: 33px 32px;
+  }
+
+  .columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-media {
+    order: 0;
+    padding-left: 16px;
+  }
+
+  .columns-media.boxed.image-right .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-media {
+    order: 1;
+  }
+
+  .columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-media :is(picture, img, video) {
+    height: auto;
+  }
+
+  .columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text {
+    padding: 0 48px 0 33px;
+  }
+
+  .columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text :is(h2, h3) {
+    margin-top: 16px;
+  }
+
+  .columns-media.boxed .columns-media-row:not(:has(.columns-media-text picture)) .columns-media-text p {
+    margin-bottom: 24px;
+  }
+}
+
+/*
+ * Looks below are disjoint (scoped by option class / :not()), so specificity
+ * order against the boxed rules above does not matter.
+ */
+/* stylelint-disable no-descending-specificity */
+
+/* media linked to a video viewer (poster image inside a link) */
+.columns-media .columns-media-media a {
+  display: block;
+}
+
+/*
+ * default look with an h2 title (wifigarantie, internet, smartwifi, ziggo-sport):
+ * the source title is text-primary (orange) with 8px margins; h3 rows (televisie) stay ink.
+ * Sources: columns-media--variant-v-4c88fdc281db, columns-media--variant-v-fc3197481447-1.
+ */
+.columns-media:not(.background, .boxed, .light) .columns-media-text h2 {
+  margin: 8px 0;
+  color: var(--heading-accent-color);
+}
+
+/* h2 rows sit in a vfz-border-radius--default grouping (24px, as the boxed card) */
+.columns-media:not(.background, .boxed, .light) .columns-media-row:has(.columns-media-text h2) .columns-media-media :is(img, video) {
+  border-radius: 24px;
+}
+
+/* default look: product icon above the heading */
+.columns-media:not(.background, .boxed, .light) .columns-media-text p:has(picture) {
+  margin: 8px 0 0;
+  line-height: 0;
+}
+
+.columns-media:not(.background, .boxed, .light) .columns-media-text p:has(picture) img {
+  display: block;
+  width: 56px;
+  height: auto;
+}
+
+/* source outline button keeps an 8px bottom margin */
+.columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text p.button-wrapper {
+  margin-bottom: 8px;
+}
+
+/*
+ * image-right: icon benefit list (icon beside heading + text) with the product
+ * image on the right; image on top on mobile. Source: columns-media--image-right.
+ */
+.columns-media.image-right:not(.boxed) .columns-media-row {
+  padding: 24px var(--columns-media-inline) 0;
+}
+
+.columns-media.image-right:not(.boxed) .columns-media-text {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr);
+  column-gap: 20px;
+  align-content: start;
+}
+
+.columns-media.image-right:not(.boxed) .columns-media-text p:has(picture) {
+  grid-column: 1;
+  grid-row: span 2;
+  margin: 16px 0 0;
+  line-height: 0;
+}
+
+.columns-media.image-right:not(.boxed) .columns-media-text p:has(picture) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.columns-media.image-right:not(.boxed) .columns-media-text :is(h2, h3, h4, h5, h6) {
+  grid-column: 2;
+  margin: 16px 0 0;
+  font-size: var(--heading-font-size-m);
+  color: var(--color-black);
+}
+
+.columns-media.image-right:not(.boxed) .columns-media-text p:not(:has(picture)) {
+  grid-column: 2;
+  margin: 0 0 16px;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+  color: var(--color-black);
+}
+
+.columns-media.image-right:not(.boxed) .columns-media-media img {
+  object-fit: cover;
+}
+
+@media (width >= 900px) {
+  .columns-media:not(.background, .boxed, .light) .columns-media-text p:has(picture) img {
+    width: 46px;
+  }
+
+  /* icon rows: media and text top-aligned, 48px below (source wifigarantie "wifi") */
+  .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-row:has(.columns-media-text picture) {
+    align-items: flex-start;
+    padding-bottom: 48px;
+  }
+
+  .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-row:has(.columns-media-text picture) .columns-media-text {
+    padding-top: 9px;
+  }
+
+  .columns-media.image-right:not(.boxed) .columns-media-row {
+    gap: 11.44%;
+    padding: 32px var(--columns-media-inline) 8px;
+  }
+
+  .columns-media.image-right:not(.boxed) .columns-media-row > .columns-media-text {
+    flex: 0 1 31.43%;
+    grid-template-columns: 65px minmax(0, 1fr);
+    column-gap: 32px;
+  }
+
+  .columns-media.image-right:not(.boxed) .columns-media-row > .columns-media-media {
+    flex: 0 1 57.13%;
+  }
+
+  .columns-media.image-right:not(.boxed) .columns-media-text p:has(picture),
+  .columns-media.image-right:not(.boxed) .columns-media-text :is(h2, h3, h4, h5, h6) {
+    margin-top: 24px;
+  }
+}
+
+/*
+ * default look in a light-grey band (klantenservice "Vodafone & Ziggo app"):
+ * as the band's default-content titles, the h2 is ink, and the product icon
+ * sits inline left of it; 5/12 media column, 56px gutter, top-aligned.
+ * Measured from the klantenservice full-page source screenshot (no capture job).
+ */
+main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text:has(p picture) {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  align-content: start;
+}
+
+main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text:has(p picture) :is(ul, ol, p:not(:has(picture)), h3, h4, h5, h6) {
+  grid-column: 1 / -1;
+}
+
+main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text p:has(picture) {
+  grid-column: 1;
+  margin: 0;
+}
+
+main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text p:has(picture) img {
+  width: 40px;
+}
+
+main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text h2 {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text:has(p picture) h2 {
+  grid-column: 2;
+}
+
+main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text ul {
+  margin: 16px 0 0;
+  padding-left: 25px;
+  font-size: var(--body-font-size-m);
+  line-height: 24px;
+}
+
+@media (width >= 900px) {
+  main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-row {
+    align-items: flex-start;
+    gap: 56px;
+  }
+
+  main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-row > .columns-media-media {
+    flex: 0 0 calc((100% + 32px) * 5 / 12 - 32px);
+  }
+
+  main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-row > .columns-media-text {
+    padding-top: 0;
+  }
+
+  main .section.light-grey .columns-media:not(.background, .boxed, .light, .image-right) .columns-media-text p:has(picture) img {
+    width: 40px;
+  }
+}

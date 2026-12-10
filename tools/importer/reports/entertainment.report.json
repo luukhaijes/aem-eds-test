@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/entertainment",
+  "path": "entertainment",
+  "timestamp": "2026-12-10T08:27:13.410Z",
+  "title": "Beleef het beste entertainment voor jou | Ziggo Entertainment",
+  "template": "category-landing",
+  "blocks": [
+    "columns-question",
+    "hero-banner",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-icon"
+  ],
+  "importScript": "9b866a4a1b38"
+}

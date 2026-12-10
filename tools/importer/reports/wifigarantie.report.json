@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/wifigarantie",
+  "path": "wifigarantie",
+  "timestamp": "2026-12-10T08:27:56.839Z",
+  "title": "Wifi Garantie | Ziggo",
+  "template": "product-detail",
+  "blocks": [
+    "hero-banner",
+    "hero-banner",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "cards-contact",
+    "accordion-faq",
+    "hero-banner"
+  ],
+  "importScript": "2431fffb3f4e"
+}

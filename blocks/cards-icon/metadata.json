@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link",
+    "purpose": "Row of icon plus label items in a boxed bar (quick links), icon benefit items, or icons without labels"
+  },
+  "contentPattern": {
+    "structure": "one row per item: icon image | label text or link. A single link makes the whole item clickable"
+  },
+  "options": [
+    { "class": "light", "label": "Light" },
+    { "class": "icons-only", "label": "Icons Only" }
+  ],
+  "memberVariantIds": ["v_fc3197481447", "v_d75f92413d09", "v_82ddc4266531"],
+  "usage": "Quick-link bar under the hero on most landing pages; icon benefit rows (light) on home, aanbiedingen, internet and tv-internet; label-less feature icons on televisie.",
+  "reuseGuidance": "Use for short icon + label rows. Use light for benefit statements with rich text, icons-only for logo/feature icon rows (keep labels authored for accessibility)."
+}

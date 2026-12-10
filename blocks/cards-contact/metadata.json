@@ -1,0 +1,24 @@
+{
+  "variantName": "cards-contact",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + link",
+    "purpose": "Contact channel cards (call, chat, shop) with an icon on the left and heading, details and a link on the right"
+  },
+  "contentPattern": {
+    "structure": "one row per card: icon image | heading + details text + link. The icon cell is optional"
+  },
+  "options": [
+    { "class": "no-box", "label": "No Box" },
+    { "class": "compact", "label": "Compact (with no-box: 32px icons, smaller headings)" },
+    { "class": "shadow", "label": "Shadow" }
+  ],
+  "memberVariantIds": ["v_f39a0dd6f4e2", "v_0052e8474007", "v_1a51f8b4ca92"],
+  "usage": "Contact strips on aanbiedingen, internet and wifigarantie pages; benefit items without boxes on smartwifi/videoland; shadowed contact cards on klantenservice.",
+  "reuseGuidance": "Use for icon-left text items with a link. no-box removes the card background for inline benefit lists; shadow raises the cards on light backgrounds."
+}

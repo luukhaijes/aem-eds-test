@@ -1,0 +1,26 @@
+{
+  "variantName": "cards-teaser",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text",
+    "purpose": "Teaser cards with image, title, optional text and an arrow link or button pointing to topic or offer pages"
+  },
+  "contentPattern": {
+    "structure": "one row per card: image cell | body cell with optional badge paragraph, heading, text and link. The last link is the card call to action"
+  },
+  "options": [
+    { "class": "grey", "label": "Grey" },
+    { "class": "image-only", "label": "Image Only" },
+    { "class": "full-button", "label": "Full Button" },
+    { "class": "carousel", "label": "Carousel" },
+    { "class": "usp", "label": "USP" }
+  ],
+  "memberVariantIds": ["v_a58e5bf382e1", "v_5e1744fe62f3", "v_a4b9c81803b5", "v_03a93306ee29", "v_35e6e3d9a3d1", "v_898c9587d0f1", "v_9cd538326fb2", "v_aab24d35f6be", "v_af6c24dbe346"],
+  "usage": "Topic teasers on entertainment, televisie and ziggo-sport; grey teasers on televisie/ziggo-sport; image-only sport tiles on ziggo-sport; offer cards with full-width buttons on aanbiedingen; scrolling teaser carousel on internet; USP teasers (orange titles, mobile scroller) on the homepage.",
+  "reuseGuidance": "Default for image + title + link card grids. Combine options as needed (e.g. grey carousel). image-only drops the body; full-button stretches the last link. usp is applied automatically to option-less blocks whose cards all have linked h3 titles and no CTA links. CTA styling follows authoring: strong link = filled pill, em link = outline pill, plain link = text link with chevron."
+}

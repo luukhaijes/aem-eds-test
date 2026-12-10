@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/aanbiedingen",
+  "path": "aanbiedingen",
+  "timestamp": "2026-12-10T08:27:07.110Z",
+  "title": "Aanbiedingen Internet & TV | Ziggo",
+  "template": "category-landing",
+  "blocks": [
+    "columns-question",
+    "hero-banner",
+    "hero-banner",
+    "cards-teaser",
+    "cards-pricing",
+    "cards-icon",
+    "columns-media",
+    "cards-contact"
+  ],
+  "importScript": "9b866a4a1b38"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/",
+  "path": "index",
+  "timestamp": "2026-12-09T22:31:25.258Z",
+  "title": "Ziggo | Internet • TV & Streaming • Bellen",
+  "template": "promo-landing",
+  "blocks": [
+    "columns-question",
+    "hero-banner",
+    "hero-banner",
+    "cards-icon",
+    "cards-icon",
+    "cards-teaser",
+    "cards-pricing",
+    "carousel-showcase",
+    "carousel-showcase",
+    "carousel-showcase",
+    "carousel-showcase"
+  ],
+  "importScript": "f99feac60098"
+}

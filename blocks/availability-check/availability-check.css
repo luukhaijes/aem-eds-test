@@ -1,0 +1,401 @@
+/* availability-check: values from source computed styles (ziggo.nl/internet rfs-checker) */
+
+/* default: full-bleed brand gradient band with white heading and white form panel */
+.availability-check {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 112px 20px 160px;
+  border-radius: 0 0 24px 24px;
+  background: var(--brand-gradient);
+  color: var(--color-black);
+}
+
+.availability-check .availability-check-intro {
+  width: 100%;
+  max-width: 746px;
+  text-align: center;
+}
+
+.availability-check .availability-check-intro h2 {
+  margin: 8px 0 24px;
+  color: var(--color-white);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-section);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+}
+
+.availability-check .availability-check-intro p {
+  margin: 0 0 24px;
+  color: var(--color-white);
+}
+
+.availability-check .availability-check-intro picture,
+.availability-check .availability-check-intro img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.availability-check .availability-check-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 746px;
+  padding: 20px;
+  border-radius: 24px;
+  background-color: var(--color-white);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+}
+
+.availability-check .availability-check-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  margin: 0;
+}
+
+.availability-check .availability-check-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px 8px;
+}
+
+.availability-check .availability-check-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* source field widths: toevoeging is ~5% wider than postcode / huisnummer (170 vs 162px) */
+.availability-check .availability-check-fields > .availability-check-field:last-child {
+  flex-grow: 1.05;
+}
+
+/* mobile: postcode on its own row, huisnummer + toevoeging side by side */
+.availability-check .availability-check-fields > .availability-check-field:first-child {
+  flex-basis: 100%;
+}
+
+.availability-check .availability-check-field label {
+  display: inline-block;
+  margin: 0 0 8px;
+  color: var(--color-gray-900);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+
+.availability-check .availability-check-field input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: 6px;
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+  font: inherit;
+  font-weight: 400;
+  appearance: textfield;
+}
+
+.availability-check .availability-check-field input::-webkit-outer-spin-button,
+.availability-check .availability-check-field input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+/* checkbox row ("Ik ben ondernemer") */
+.availability-check .availability-check-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.availability-check .availability-check-field-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.availability-check .availability-check-field-checkbox label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.availability-check .availability-check-field-checkbox input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  accent-color: var(--color-blue);
+  cursor: pointer;
+}
+
+.availability-check .availability-check-field input:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 0;
+}
+
+.availability-check .availability-check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* button: filled blue pill (rgb(0 20 137), 48px, radius 40px, 16px/600) */
+main .availability-check a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: var(--button-height);
+  margin: 0;
+  padding: 0 calc(var(--button-padding) - var(--button-border-width));
+  border: var(--button-border-width) solid var(--color-blue);
+  border-radius: var(--button-radius);
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: var(--button-font-weight);
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main .availability-check a.button:hover,
+main .availability-check a.button:focus-visible {
+  border-color: var(--color-blue-light);
+  background-color: var(--color-blue-light);
+  color: var(--color-white);
+}
+
+main .availability-check a.button:active {
+  border-color: var(--color-blue-dark);
+  background-color: var(--color-blue-dark);
+}
+
+main .availability-check a.button.secondary:any-link {
+  border-color: var(--color-navy);
+  background-color: transparent;
+  color: var(--color-navy);
+}
+
+.availability-check .availability-check-after > *:first-child {
+  margin-top: 24px;
+}
+
+@media (width >= 900px) {
+  .availability-check {
+    padding: 24px 32px 80px;
+    border-radius: 0;
+  }
+
+  .availability-check .availability-check-intro h2 {
+    margin-bottom: 32px;
+  }
+
+  .availability-check .availability-check-panel {
+    padding: 32px 32px 0;
+  }
+
+  .availability-check .availability-check-form {
+    gap: 55px;
+  }
+
+  /* fields take 75% of the panel, all three in one row */
+  .availability-check .availability-check-fields {
+    flex-wrap: nowrap;
+    max-width: 75%;
+  }
+
+  .availability-check .availability-check-fields > .availability-check-field:first-child {
+    flex-basis: 0;
+  }
+
+  main .availability-check a.button:any-link {
+    width: auto;
+    min-width: var(--button-min-width);
+  }
+
+  /* live source (after hydration): button sits inline, right of the three fields */
+  .availability-check:not(.blue-shadow) .availability-check-panel:not(:has(.availability-check-checks)) {
+    padding-bottom: 56px;
+  }
+
+  .availability-check:not(.blue-shadow) .availability-check-form:not(:has(.availability-check-checks)) {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .availability-check:not(.blue-shadow) .availability-check-form:not(:has(.availability-check-checks)) .availability-check-fields {
+    flex: 0 0 75%;
+  }
+
+  .availability-check:not(.blue-shadow) .availability-check-form:not(:has(.availability-check-checks)) .availability-check-actions {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  main .availability-check:not(.blue-shadow) .availability-check-form:not(:has(.availability-check-checks)) a.button:any-link {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 16px;
+    white-space: normal;
+  }
+}
+
+/* blue-shadow: white panel with shadow on a light section, no gradient band (/tv-internet) */
+.availability-check.blue-shadow {
+  width: auto;
+  margin-inline: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  align-items: flex-start;
+}
+
+.availability-check.blue-shadow .availability-check-intro {
+  max-width: 552px;
+  text-align: start;
+}
+
+.availability-check.blue-shadow .availability-check-intro h2,
+.availability-check.blue-shadow .availability-check-intro p {
+  color: var(--color-ink);
+}
+
+.availability-check.blue-shadow .availability-check-panel {
+  max-width: 552px;
+  padding: 24px 20px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.availability-check.blue-shadow .availability-check-form {
+  gap: 20px;
+}
+
+.availability-check.blue-shadow .availability-check-fields {
+  max-width: none;
+  row-gap: 17px;
+}
+
+.availability-check.blue-shadow .availability-check-field-checkbox label {
+  color: var(--color-gray-800);
+  line-height: 24px;
+}
+
+/* page title: 28.83px / 48.8px headline; ink, as the section is light grey (source: white on the hero gradient) */
+.availability-check.blue-shadow .availability-check-intro h1 {
+  margin: 0 0 8px;
+  color: var(--color-ink);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+}
+
+/* panel title "Check je beschikbaarheid": orange 20.26px / 25.008px */
+.availability-check.blue-shadow .availability-check-panel-header h2 {
+  margin: 0 0 24px;
+  color: var(--color-orange);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+}
+
+.availability-check.blue-shadow .availability-check-panel-header p {
+  margin: 0 0 24px;
+  color: var(--color-ink);
+}
+
+.availability-check.blue-shadow .availability-check-checks {
+  margin-top: 25px;
+}
+
+/* source: borderless 48px pill, 0 20px padding, content width */
+main .availability-check.blue-shadow a.button:any-link {
+  width: auto;
+  padding: 0 20px;
+  border: 0;
+}
+
+/* category tabs: default content list before the block, in the same section */
+main .section:has(.availability-check.blue-shadow) .default-content-wrapper ul:has(a) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0 0 16px;
+  padding: 4px;
+  border-radius: 25px;
+  background-color: var(--color-gray-100);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+  list-style: none;
+}
+
+main .section:has(.availability-check.blue-shadow) .default-content-wrapper ul:has(a) li {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+main .section:has(.availability-check.blue-shadow) .default-content-wrapper ul:has(a) a:any-link {
+  display: block;
+  padding: 12px 0;
+  border-radius: 24px;
+  color: var(--color-black);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .section:has(.availability-check.blue-shadow) .default-content-wrapper ul:has(a) a:hover {
+  text-decoration: underline;
+}
+
+main .section:has(.availability-check.blue-shadow) .default-content-wrapper ul:has(a) a[aria-current="page"] {
+  background-color: var(--color-ink);
+  color: var(--color-gray-100);
+  font-weight: 700;
+}
+
+@media (width >= 900px) {
+  .availability-check.blue-shadow .availability-check-intro h1 {
+    margin-bottom: 16px;
+  }
+
+  .availability-check.blue-shadow .availability-check-panel {
+    padding: 24px 20px;
+  }
+
+  .availability-check.blue-shadow .availability-check-form {
+    gap: 20px;
+  }
+
+  main .section:has(.availability-check.blue-shadow) .default-content-wrapper ul:has(a) {
+    display: flex;
+    width: fit-content;
+    margin-bottom: 40px;
+  }
+
+  main .section:has(.availability-check.blue-shadow) .default-content-wrapper ul:has(a) a:any-link {
+    padding: 12px 24px;
+  }
+}

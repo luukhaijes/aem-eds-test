@@ -1,0 +1,20 @@
+{
+  "variantName": "chat-assistant",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + button",
+    "purpose": "Static chatbot entry: intro line, a question input with clear button and a start button that links to the chat/support page. No chatbot integration"
+  },
+  "contentPattern": {
+    "structure": "row 1: intro text (bold lead + text); row 2: placeholder | input placeholder text (or a plain paragraph); row 3: start button link. Submitting follows the link"
+  },
+  "options": [],
+  "memberVariantIds": ["v_fade3bcb0528"],
+  "usage": "Klantenservice support hub, below the greeting.",
+  "reuseGuidance": "Use where a question/chat prompt should appear. Point the link at the live chat or support search page; the field itself does not send anything."
+}
