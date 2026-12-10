@@ -1,0 +1,20 @@
+{
+  "variantName": "breadcrumb",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + link",
+    "purpose": "Breadcrumb trail navigation with a home icon and chevron separators"
+  },
+  "contentPattern": {
+    "structure": "one cell holding a list of links (or one link per row); the last item may be plain text for the current page. A first link to the site root renders as a home icon. An empty block builds the trail from the URL path"
+  },
+  "options": [],
+  "memberVariantIds": ["v_3ddc6025fe4c-2"],
+  "usage": "Top of second-level pages (internet/smartwifi, televisie/extra-zenders-streamingdiensten/videoland, televisie/ziggo-sport).",
+  "reuseGuidance": "Place at the top of any page below the top level. Keep the authored trail in sync with the page location."
+}

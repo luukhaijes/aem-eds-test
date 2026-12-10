@@ -1,0 +1,277 @@
+/* cards-contact: white contact cards (icon | heading + details + link) */
+.cards-contact {
+  color: var(--color-navy);
+}
+
+/*
+ * the card list: `ul:where(:not(li ul))` is the block's own top-level list (authored lists
+ * sit inside a card li); descendant so it still matches when the editor wraps the list
+ */
+.cards-contact ul:where(:not(li ul)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.cards-contact .cards-contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 49px 8px 24px;
+  border-radius: 24px;
+  background-color: var(--color-white);
+  box-shadow: 0 1px 12px 0 rgb(0 0 0 / 20%);
+}
+
+.cards-contact .cards-contact-card-icon {
+  flex: 0 0 57px;
+}
+
+.cards-contact .cards-contact-card-icon picture,
+.cards-contact .cards-contact-card-icon img,
+.cards-contact .cards-contact-card-icon .icon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cards-contact .cards-contact-card-icon p {
+  margin: 0;
+}
+
+.cards-contact .cards-contact-card-body {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.cards-contact .cards-contact-card-body :is(h2, h3, h4, h5, h6) {
+  margin: 8px 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
+  color: var(--color-ink);
+}
+
+.cards-contact .cards-contact-card-body p {
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: 25.6px;
+  color: var(--color-ink);
+}
+
+/* call-to-action paragraph (link only) */
+.cards-contact .cards-contact-card-body p.cards-contact-card-link {
+  display: flex;
+}
+
+/* text-style CTA; <strong>/<em>-wrapped links keep the global pill button styles */
+main .cards-contact .cards-contact-card-link a:any-link:not(.primary, .secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--button-height);
+  border-radius: var(--button-radius);
+  color: var(--color-navy);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--button-font-weight);
+  line-height: 20px;
+  text-decoration: none;
+}
+
+main .cards-contact .cards-contact-card-link a:hover:not(.primary, .secondary) {
+  text-decoration: underline;
+  text-underline-offset: var(--link-underline-offset);
+}
+
+/*
+ * shadow: raised cards on light backgrounds (klantenservice "Nog meer hulp nodig?").
+ * Source: cards-contact--shadow capture (desktop; the source swaps in other
+ * content on portrait screens, so mobile keeps the default stacking).
+ */
+.cards-contact.shadow,
+.cards-contact.shadow .cards-contact-card-body {
+  color: var(--color-ink);
+}
+
+.cards-contact.shadow .cards-contact-card {
+  padding: 24px;
+  box-shadow: 0 1px 24px 0 rgb(0 0 0 / 20%);
+}
+
+.cards-contact.shadow .cards-contact-card-body :is(h2, h3) {
+  margin: 0;
+  color: var(--heading-accent-color);
+}
+
+.cards-contact.shadow .cards-contact-card-body :is(h4, h5, h6) {
+  margin: 0;
+  font-size: var(--heading-font-size-s);
+}
+
+.cards-contact.shadow .cards-contact-card-body strong {
+  font-weight: 700;
+}
+
+.cards-contact.shadow .cards-contact-card-body p.cards-contact-card-link {
+  display: block;
+  margin: 0;
+}
+
+/* vfz-link: inline blue text link with a chevron */
+main .cards-contact.shadow .cards-contact-card-link a:any-link:not(.primary, .secondary) {
+  display: inline;
+  height: auto;
+  border-radius: 0;
+  color: var(--color-blue);
+  font-weight: 400;
+  line-height: 24px;
+}
+
+main .cards-contact.shadow .cards-contact-card-link a:any-link:not(.primary, .secondary)::after {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-left: 8px;
+  vertical-align: -2px;
+  background-color: currentcolor;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path d="M402 885q-6 0-12-2t-11-7q-9-9-9-22.5t9-22.5l281-281q8-8 12-17.5t4-20.5q0-11-4-20.5t-12-17.5L379 193q-9-9-9-22.5t9-22.5q9-9 22.5-9t22.5 9l281 281q17 17 26 38t9 45q0 24-9 45t-26 38L424 876q-4 5-10 7t-12 2z"/></svg>') center / contain no-repeat;
+}
+
+/* no-box: icon-left USP items without card surface
+   (values from the www.ziggo.nl/.../videoland capture, 375 / 1440) */
+.cards-contact.no-box {
+  color: var(--color-black);
+}
+
+.cards-contact.no-box ul:where(:not(li ul)) {
+  padding: 16px 0 24px;
+}
+
+.cards-contact.no-box .cards-contact-card {
+  gap: 26px;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.cards-contact.no-box .cards-contact-card-icon {
+  flex-basis: 33px;
+}
+
+.cards-contact.no-box .cards-contact-card-body {
+  color: var(--color-black);
+}
+
+.cards-contact.no-box .cards-contact-card-body :is(h2, h3, h4, h5, h6) {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-m);
+  color: var(--color-black);
+}
+
+.cards-contact.no-box .cards-contact-card-body p {
+  color: var(--color-black);
+}
+
+/* no-box + compact: smaller USP items (www.ziggo.nl/internet/smartwifi screenshot scale) */
+.cards-contact.no-box.compact,
+.cards-contact.no-box.compact .cards-contact-card-body,
+.cards-contact.no-box.compact .cards-contact-card-body :is(h2, h3, h4, h5, h6, p) {
+  color: var(--color-ink);
+}
+
+.cards-contact.no-box.compact ul:where(:not(li ul)) {
+  padding: 8px 0;
+}
+
+.cards-contact.no-box.compact .cards-contact-card {
+  gap: 32px;
+}
+
+.cards-contact.no-box.compact .cards-contact-card-icon {
+  flex-basis: 32px;
+}
+
+.cards-contact.no-box.compact .cards-contact-card-body :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: var(--heading-font-size-s);
+}
+
+@media (width >= 900px) {
+  .cards-contact ul:where(:not(li ul)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 16px 0 32px;
+  }
+
+  .cards-contact .cards-contact-card {
+    gap: 32px;
+    padding: 32px 32px 16px;
+  }
+
+  .cards-contact .cards-contact-card-icon {
+    flex-basis: 49px;
+  }
+
+  .cards-contact .cards-contact-card-body p.cards-contact-card-link {
+    margin-bottom: 24px;
+  }
+
+  .cards-contact.no-box ul:where(:not(li ul)) {
+    padding: 24px 0 40px;
+  }
+
+  .cards-contact.no-box .cards-contact-card {
+    gap: 53px;
+    padding: 0;
+  }
+
+  .cards-contact.no-box .cards-contact-card-icon {
+    flex-basis: 44px;
+  }
+
+  .cards-contact.no-box.compact ul:where(:not(li ul)) {
+    padding: 16px 0 32px;
+  }
+
+  .cards-contact.no-box.compact .cards-contact-card {
+    gap: 32px;
+  }
+
+  .cards-contact.no-box.compact .cards-contact-card-icon {
+    flex-basis: 32px;
+  }
+
+  /*
+   * shadow: as many equal columns as cards (2 on klantenservice). Looks are
+   * disjoint option classes, so order against the no-box rules does not matter.
+   */
+  /* stylelint-disable no-descending-specificity */
+  .cards-contact.shadow ul:where(:not(li ul)) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    padding: 24px 0 32px;
+  }
+
+  .cards-contact.shadow .cards-contact-card {
+    gap: 32px;
+    padding: 24px;
+  }
+
+  .cards-contact.shadow .cards-contact-card-icon {
+    flex-basis: 57px;
+  }
+
+  .cards-contact.shadow .cards-contact-card-body p.cards-contact-card-link {
+    margin-bottom: 0;
+  }
+  /* stylelint-enable no-descending-specificity */
+}

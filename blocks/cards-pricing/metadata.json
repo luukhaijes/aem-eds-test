@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-pricing",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + list + button + link",
+    "purpose": "Plan / package cards with feature list, price and order buttons, optionally a ribbon, logo or image"
+  },
+  "contentPattern": {
+    "structure": "one row per plan: optional ribbon text cell | optional image cell | body cell with heading, badges, feature list, price paragraph and link paragraphs (become buttons)"
+  },
+  "options": [
+    { "class": "horizontal", "label": "Horizontal" },
+    { "class": "with-image", "label": "With Image" }
+  ],
+  "memberVariantIds": ["v_80546f8a3de2", "v_2c9c83da2280", "v_bfc7b330357d", "v_f24c96f67ef9"],
+  "usage": "Package comparison on home, aanbiedingen, internet and videoland; TV package cards on televisie; streaming add-ons (horizontal) on videoland; sport packages (with-image) on ziggo-sport.",
+  "reuseGuidance": "Use for any priced plan comparison. horizontal suits small logo-led add-on offers; with-image puts a wide image on top. Put the ribbon text in a first short cell."
+}

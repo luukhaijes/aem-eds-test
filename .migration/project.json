@@ -1,0 +1,10 @@
+{
+  "type": "da",
+  "sites": {
+    "aem-eds-test": {
+      "previewOrg": "luukhaijes",
+      "previewSite": "aem-eds-test",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

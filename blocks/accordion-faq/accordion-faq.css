@@ -1,0 +1,244 @@
+/* accordion-faq: source https://www.ziggo.nl/televisie (#vragen .faq), computed styles */
+
+.accordion-faq {
+  display: grid;
+  gap: 32px;
+  color: var(--color-black);
+}
+
+.accordion-faq .accordion-faq-title h1,
+.accordion-faq .accordion-faq-title h2,
+.accordion-faq .accordion-faq-title h3,
+.accordion-faq .accordion-faq-title h4 {
+  margin: 0 0 32px;
+  color: var(--heading-accent-color);
+}
+
+/* divider lines: 1px rgb(217 219 222) above the list and under every question */
+.accordion-faq .accordion-faq-items {
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.accordion-faq .accordion-faq-item {
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+/* question header: source button (16px/24px, weight 400, no padding) */
+.accordion-faq .accordion-faq-item-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-black);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion-faq .accordion-faq-item-label:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.accordion-faq .accordion-faq-item-title {
+  flex: 1 1 auto;
+  padding: 16px 0;
+  color: var(--color-gray-900);
+}
+
+/* chevron: 12 x 7px, rgb(141 148 154), 3px from the right edge */
+.accordion-faq .accordion-faq-item-chevron {
+  flex: 0 0 12px;
+  height: 7px;
+  margin-right: 3px;
+  background-color: var(--color-gray-500);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M.75.75 6 6 11.25.75' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 7px no-repeat;
+  transition: transform 0.2s;
+}
+
+.accordion-faq .accordion-faq-item-label[aria-expanded="true"] .accordion-faq-item-chevron {
+  transform: rotate(180deg);
+}
+
+/* answer: source p 16px/25.6px, margin 0 0 16px */
+.accordion-faq .accordion-faq-item-body {
+  padding: 0 0 8px;
+}
+
+.accordion-faq .accordion-faq-item-body[hidden] {
+  display: none;
+}
+
+.accordion-faq .accordion-faq-item-body p {
+  margin: 0 0 16px;
+  color: var(--color-black);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* inline text links only; <strong>/<em>-wrapped CTA links keep the global pill button styles */
+.accordion-faq .accordion-faq-item-body a:any-link:not(.button) {
+  color: var(--link-color);
+  font-size: 16px;
+  font-weight: 300;
+  text-decoration: underline;
+}
+
+/* side-card: orange CTA card with image (www.ziggo.nl/wifigarantie) */
+.accordion-faq .accordion-faq-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--color-orange);
+  color: var(--color-navy);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+}
+
+.accordion-faq .accordion-faq-card-image picture,
+.accordion-faq .accordion-faq-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.accordion-faq .accordion-faq-card-body {
+  padding: 24px 24px 48px;
+}
+
+.accordion-faq .accordion-faq-card-body h2,
+.accordion-faq .accordion-faq-card-body h3,
+.accordion-faq .accordion-faq-card-body h4 {
+  margin: 0 0 16px;
+  color: var(--color-white);
+}
+
+.accordion-faq .accordion-faq-card-body p {
+  color: var(--color-navy);
+}
+
+/* side-card look: values from the www.ziggo.nl/wifigarantie capture (375 / 1440) */
+.accordion-faq.side-card {
+  gap: 0;
+}
+
+.accordion-faq.side-card .accordion-faq-main {
+  padding: 47px 48px 0 24px;
+}
+
+.accordion-faq.side-card .accordion-faq-title :is(h1, h2, h3, h4) {
+  margin-bottom: 24px;
+  font-size: var(--heading-font-size-section);
+}
+
+.accordion-faq.side-card .accordion-faq-item-label {
+  color: var(--color-ink);
+}
+
+/* card sits above the questions on mobile */
+.accordion-faq.side-card .accordion-faq-card {
+  order: -1;
+}
+
+.accordion-faq.side-card .accordion-faq-card-body {
+  padding: 0 16px;
+}
+
+.accordion-faq.side-card .accordion-faq-card-body :is(h2, h3, h4) {
+  margin: 16px 0 8px;
+  font-size: var(--heading-font-size-section);
+}
+
+.accordion-faq.side-card .accordion-faq-card-body p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 25.6px;
+}
+
+.accordion-faq.side-card .accordion-faq-card-body strong {
+  font-weight: 700;
+}
+
+.accordion-faq.side-card .accordion-faq-card-body p.button-wrapper {
+  margin: 24px 0 8px;
+}
+
+@media (width >= 900px) {
+  .accordion-faq.accordion-faq-has-card {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 64px;
+  }
+
+  /* equal-height columns: the card stretches to the question column */
+  .accordion-faq.side-card.accordion-faq-has-card {
+    align-items: stretch;
+  }
+
+  .accordion-faq.side-card .accordion-faq-main {
+    padding: 40px 0 56px 32px;
+  }
+
+  .accordion-faq.side-card .accordion-faq-title :is(h1, h2, h3, h4) {
+    margin-bottom: 32px;
+  }
+
+  .accordion-faq.side-card .accordion-faq-card {
+    order: 0;
+  }
+
+  .accordion-faq.side-card .accordion-faq-card-body {
+    padding: 0 24px;
+  }
+
+  .accordion-faq.side-card .accordion-faq-card-body :is(h2, h3, h4) {
+    margin: 24px 0 16px;
+  }
+
+  .accordion-faq.side-card .accordion-faq-card-body p.button-wrapper {
+    margin: 32px 0 16px;
+  }
+}
+
+/* FAQ inside the bundle configurator band (www.ziggo.nl/tv-internet):
+   552px main column, ink text, 39.04px / 25.6px dark title, 18px / 16px semibold questions */
+main .section:has(.bundle-configurator) .accordion-faq {
+  max-width: 552px;
+  color: var(--color-ink);
+}
+
+main .section:has(.bundle-configurator) .accordion-faq .accordion-faq-title :is(h1, h2, h3, h4) {
+  margin: 0 0 8px;
+  color: var(--color-ink);
+  font-size: var(--heading-font-size-section);
+  line-height: 1.1;
+}
+
+main .section:has(.bundle-configurator) .accordion-faq .accordion-faq-item-label {
+  gap: 12px;
+  color: var(--color-ink);
+}
+
+main .section:has(.bundle-configurator) .accordion-faq .accordion-faq-item-title {
+  font-weight: 600;
+}
+
+main .section:has(.bundle-configurator) .accordion-faq .accordion-faq-item-body p {
+  color: var(--color-ink);
+}
+
+@media (width >= 900px) {
+  main .section:has(.bundle-configurator) .accordion-faq .accordion-faq-item-title {
+    font-size: 18px;
+  }
+}

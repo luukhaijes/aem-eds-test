@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "url": "https://www.ziggo.nl/televisie/ziggo-sport",
+  "path": "televisie/ziggo-sport",
+  "timestamp": "2026-12-09T22:29:59.367Z",
+  "title": "Ziggo Sport - Gratis live racing, voetbal en meer | Ziggo",
+  "template": "promo-landing",
+  "blocks": [
+    "columns-question",
+    "columns-question",
+    "hero-banner",
+    "hero-banner",
+    "hero-banner",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-pricing",
+    "breadcrumb",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "accordion-faq"
+  ],
+  "importScript": "f99feac60098"
+}

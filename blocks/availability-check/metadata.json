@@ -1,0 +1,22 @@
+{
+  "variantName": "availability-check",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "heading + field + button",
+    "purpose": "Static address (postcode / house number) availability check panel: heading, visual form fields and a call-to-action button. No live lookup"
+  },
+  "contentPattern": {
+    "structure": "intro row(s) with heading/text; one row per form field with two cells: label | type (text, number, checkbox, email, tel); a final row with the button link(s). Submitting follows the first button link"
+  },
+  "options": [
+    { "class": "blue-shadow", "label": "Blue Shadow" }
+  ],
+  "memberVariantIds": ["v_9aed4d580afe", "v_e68bdf9085f3"],
+  "usage": "Internet and smartwifi product pages (postcode check) and the tv-internet configurator page (address panel with business checkbox).",
+  "reuseGuidance": "Use wherever an address or availability form is shown. The fields are visual only; point the button link at the page that performs the real check. Add blue-shadow for the raised panel."
+}

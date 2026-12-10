@@ -1,0 +1,23 @@
+{
+  "variantName": "carousel-showcase",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "button + list + link + text + heading",
+    "purpose": "Showcase carousel of photo slides: large slides with overlaid title and button, an auto-scrolling poster strip, or slides with a caption below"
+  },
+  "contentPattern": {
+    "structure": "one row per slide: image (optionally linked) | content with heading, text and button link. The content cell is optional (poster tiles)"
+  },
+  "options": [
+    { "class": "auto-scroll", "label": "Auto Scroll" },
+    { "class": "caption-below", "label": "Caption Below" }
+  ],
+  "memberVariantIds": ["v_4ef0640a69b2", "v_33ec778c8804", "v_67c48a05a86d", "v_e507a7d933f2-1"],
+  "usage": "Homepage: channel showcase slides with prev/next, two auto-scrolling poster strips, and Priority benefit slides with captions below.",
+  "reuseGuidance": "Use for horizontally browsed media. Default for big overlay slides; auto-scroll for decorative logo/poster strips; caption-below for photo + title tiles."
+}

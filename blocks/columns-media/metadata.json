@@ -1,0 +1,25 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + link",
+    "purpose": "Two-column media and text: image, icon or video beside a heading, text and call to action"
+  },
+  "contentPattern": {
+    "structure": "one row with two cells: media (image, or a link to an .mp4 video) | text (heading, text, link). Cell order sets the default column order"
+  },
+  "options": [
+    { "class": "light", "label": "Light" },
+    { "class": "background", "label": "Background" },
+    { "class": "image-right", "label": "Image Right" },
+    { "class": "boxed", "label": "Boxed" }
+  ],
+  "memberVariantIds": ["v_7e2256b2d9e6", "v_8547db9f0239", "v_2ffebfc0c01b", "v_4c88fdc281db", "v_4c88fdc281db-1", "v_71ef392b5d0d", "v_ada3e4d9da80", "v_e507a7d933f2", "v_fc3197481447-1"],
+  "usage": "Image/text feature sections across internet, klantenservice, televisie, videoland, wifigarantie; video feature on wifigarantie; icon band (background) on televisie; deal cards (boxed) on aanbiedingen and ziggo-sport; mascot greeting (light) on klantenservice.",
+  "reuseGuidance": "Default for media beside text. background for an icon on a colored band, boxed for a shadowed deal card, image-right to put the media last, light for a compact centered strip."
+}

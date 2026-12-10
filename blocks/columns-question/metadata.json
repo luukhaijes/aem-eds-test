@@ -1,0 +1,22 @@
+{
+  "variantName": "columns-question",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + button",
+    "purpose": "Thin strip with a question and one or more pill answer buttons, or a row of pill links"
+  },
+  "contentPattern": {
+    "structure": "one row: question text | answer links (each link becomes a pill button). The question cell is optional"
+  },
+  "options": [
+    { "class": "dark", "label": "Dark" }
+  ],
+  "memberVariantIds": ["v_13220807ab4b", "v_a29a1d2cfcfb"],
+  "usage": "Customer question strip (\"Ben je Ziggo klant?\") on home, aanbiedingen, entertainment, internet, televisie, ziggo-sport; dark pill tag row on ziggo-sport and wifigarantie.",
+  "reuseGuidance": "Use for a short question with answer links or a row of tag-style links. Use dark for filled pill links."
+}

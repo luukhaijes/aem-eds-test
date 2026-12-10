@@ -1,0 +1,22 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "button",
+    "purpose": "Collapsible FAQ question rows, optionally with a call-to-action card beside them"
+  },
+  "contentPattern": {
+    "structure": "optional first row with only a heading (block title); then one row per question with two cells: question | answer. For the side card add one single-cell row holding an image, heading, text and link"
+  },
+  "options": [
+    { "class": "side-card", "label": "Side Card" }
+  ],
+  "memberVariantIds": ["v_710ab353eb1d", "v_4ef0640a69b2-1"],
+  "usage": "FAQ sections near the bottom of product and category pages (internet, smartwifi, televisie, videoland, ziggo-sport, wifigarantie).",
+  "reuseGuidance": "Use for any question/answer list. Add the side-card option and a single-cell image row when the FAQ sits beside a promotional card. Answers that hold blocks can link a fragment."
+}

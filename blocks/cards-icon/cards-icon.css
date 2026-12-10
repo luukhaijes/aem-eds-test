@@ -1,0 +1,504 @@
+/*
+ * cards-icon: values from migration-work/design/sites/<hash>/cards-icon(--light|--icons-only)
+ * source.json and the source toptask / vfz-tile / grid rules.
+ */
+
+/* ---------- default: toptask tile bar ---------- */
+
+/*
+ * the item list: `ul:where(:not(li ul))` is the block's own top-level list (authored lists
+ * sit inside an item li); descendant so it still matches when the editor wraps the list
+ */
+.cards-icon ul:where(:not(li ul)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 20px;
+  justify-content: center;
+  margin: 16px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-icon .cards-icon-item {
+  position: relative;
+}
+
+.cards-icon .cards-icon-item-link,
+.cards-icon .cards-icon-item:not(:has(> a)) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 100px;
+  min-height: 100px;
+  padding: 16px 12px;
+  border-radius: 24px;
+  background-color: var(--color-white);
+  box-shadow: 0 1px 12px 0 rgb(0 0 0 / 20%);
+  color: var(--color-blue);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.cards-icon .cards-icon-item-link:hover {
+  text-decoration: none;
+}
+
+.cards-icon .cards-icon-item-icon {
+  padding-bottom: 8px;
+  line-height: 0;
+}
+
+.cards-icon .cards-icon-item-icon .icon,
+.cards-icon .cards-icon-item-icon img {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.cards-icon .cards-icon-item-icon picture {
+  display: block;
+}
+
+.cards-icon .cards-icon-item-label {
+  font-size: 12px;
+}
+
+.cards-icon .cards-icon-item-label p {
+  margin: 0;
+}
+
+.cards-icon .cards-icon-item-title,
+.cards-icon .cards-icon-item-text {
+  font-size: 12px;
+}
+
+.cards-icon .cards-icon-item-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--color-gray-900);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cards-icon .cards-icon-item-link .cards-icon-item-title::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  margin-top: 2px;
+  background-color: currentcolor;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path d="M402 885q-6 0-12-2t-11-7q-9-9-9-22.5t9-22.5l281-281q8-8 12-17.5t4-20.5q0-11-4-20.5t-12-17.5L379 193q-9-9-9-22.5t9-22.5q9-9 22.5-9t22.5 9l281 281q17 17 26 38t9 45q0 24-9 45t-26 38L424 876q-4 5-10 7t-12 2z"/></svg>') center / contain no-repeat;
+}
+
+.cards-icon .cards-icon-item-text {
+  display: none;
+  color: var(--color-gray-700);
+  font-weight: 500;
+  line-height: normal;
+}
+
+@media (width >= 768px) {
+  .cards-icon ul:where(:not(li ul)) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-icon ul:where(:not(li ul)) {
+    gap: 0;
+    height: 146px;
+    margin-bottom: 32px;
+    border-radius: 24px;
+    background-color: var(--color-white);
+    box-shadow: 0 1px 12px 0 rgb(0 0 0 / 20%);
+  }
+
+  /* overlap the hero above by 40px (source: vfz-toptask--overflow) */
+  main .section:has(.hero-banner) + .section .cards-icon:not(.light, .icons-only) ul:where(:not(li ul)) {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-40px - var(--section-spacing));
+  }
+
+  .cards-icon .cards-icon-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    right: 0;
+    bottom: 32px;
+    width: 1px;
+    background-color: var(--color-gray-200);
+  }
+
+  .cards-icon .cards-icon-item-link,
+  .cards-icon .cards-icon-item:not(:has(> a)) {
+    padding: 32px 24px;
+    box-shadow: none;
+  }
+
+  .cards-icon .cards-icon-item-title {
+    font-size: 14px;
+  }
+
+  .cards-icon .cards-icon-item-link:hover,
+  .cards-icon .cards-icon-item-link:focus,
+  .cards-icon .cards-icon-item-link:active {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 1px 24px 0 rgb(0 0 0 / 20%);
+    transform: scale(1.15);
+  }
+
+  .cards-icon .cards-icon-item-link:hover .cards-icon-item-text,
+  .cards-icon .cards-icon-item-link:focus .cards-icon-item-text {
+    display: block;
+  }
+}
+
+@media (width >= 1024px) and (prefers-reduced-motion: no-preference) {
+  .cards-icon .cards-icon-item-link:hover,
+  .cards-icon .cards-icon-item-link:focus,
+  .cards-icon .cards-icon-item-link:active {
+    transition: transform 0.3s ease-in-out;
+  }
+}
+
+@media (width >= 1440px) {
+  .cards-icon .cards-icon-item-link .cards-icon-item-title::after {
+    margin-top: 3px;
+  }
+}
+
+/* ---------- shared reset for the image-based looks ---------- */
+.cards-icon.light ul:where(:not(li ul)),
+.cards-icon.icons-only ul:where(:not(li ul)) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  height: auto;
+  margin: 0 -10px;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.cards-icon.light .cards-icon-item::after,
+.cards-icon.icons-only .cards-icon-item::after {
+  content: none;
+}
+
+.cards-icon.light .cards-icon-item:not(:has(> a)),
+.cards-icon.light .cards-icon-item-link,
+.cards-icon.icons-only .cards-icon-item:not(:has(> a)),
+.cards-icon.icons-only .cards-icon-item-link {
+  justify-content: flex-start;
+  gap: 0;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.cards-icon.light .cards-icon-item-icon,
+.cards-icon.icons-only .cards-icon-item-icon {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+}
+
+/* ---------- light: boxed benefit row (bootstrap grid, 20px / 32px gutters) ---------- */
+.cards-icon.light {
+  max-width: 747px;
+  margin-inline: auto;
+  color: var(--color-ink);
+}
+
+.cards-icon.light ul .cards-icon-item {
+  flex: 0 0 33.333%;
+  text-wrap: wrap;
+  box-sizing: border-box;
+  padding: 0 10px;
+}
+
+.cards-icon.light .cards-icon-item-link {
+  padding: 0;
+  color: var(--color-ink);
+}
+
+.cards-icon.light .cards-icon-item-icon picture {
+  width: 100%;
+}
+
+.cards-icon.light .cards-icon-item-icon img {
+  width: calc(50% - 10px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.cards-icon.light .cards-icon-item-label {
+  align-self: stretch;
+  margin: 8px 0 16px;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 25.6px;
+}
+
+.cards-icon.light .cards-icon-item-title {
+  display: block;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.cards-icon.light .cards-icon-item-text {
+  display: block;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.cards-icon.light .cards-icon-item-link .cards-icon-item-title::after {
+  content: none;
+}
+
+/* ---------- icons-only: label-less feature icons ---------- */
+.cards-icon.icons-only ul:where(:not(li ul)) {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 16px;
+  padding: 16px 0;
+}
+
+.cards-icon.icons-only .cards-icon-item:not(:has(> a)),
+.cards-icon.icons-only .cards-icon-item-link {
+  padding: 0;
+}
+
+.cards-icon.icons-only .cards-icon-item-icon img {
+  width: 43px;
+  height: 43px;
+}
+
+/* live source shows a small blue underlined caption under each icon (14px / 700) */
+.cards-icon.icons-only .cards-icon-item-label {
+  align-self: center;
+  margin-top: 8px;
+  color: var(--color-blue);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22.4px;
+  text-align: center;
+}
+
+.cards-icon.icons-only .cards-icon-item-title {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (width >= 768px) {
+  .cards-icon.light ul:where(:not(li ul)),
+  .cards-icon.icons-only ul:where(:not(li ul)) {
+    margin: 0 -16px;
+  }
+
+  .cards-icon.light ul .cards-icon-item {
+    flex-basis: 25%;
+    padding: 0 16px;
+  }
+
+  .cards-icon.light .cards-icon-item-icon img {
+    width: calc(50% - 16px);
+  }
+
+  .cards-icon.icons-only ul:where(:not(li ul)) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    padding: 24px 0;
+  }
+}
+
+/*
+ * light on a brand-gradient section (/tv-internet contact strip): one white rounded panel,
+ * three centered columns with thin dividers (source vfz-responsive-divider bg-white).
+ * Stacked below 768px, three columns from 768px, wider gutters from 1024px.
+ */
+main .section.brand-gradient .cards-icon.light {
+  box-sizing: border-box;
+  max-width: none;
+  margin: 0 20px;
+  padding: 20px 0 24px;
+  border-radius: 24px;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+main .section.brand-gradient .cards-icon.light ul:where(:not(li ul)) {
+  flex-flow: column nowrap;
+  align-items: center;
+  gap: 16px;
+  margin: 0 -10px;
+}
+
+main .section.brand-gradient .cards-icon.light ul .cards-icon-item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 66.667%;
+  padding: 0 10px;
+}
+
+main .section.brand-gradient .cards-icon.light .cards-icon-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: auto auto -8px 50%;
+  width: 120px;
+  height: 1px;
+  background-color: var(--color-gray-700);
+  transform: translateX(-50%);
+}
+
+main .section.brand-gradient .cards-icon.light .cards-icon-item-link,
+main .section.brand-gradient .cards-icon.light .cards-icon-item:not(:has(> a)) {
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+main .section.brand-gradient .cards-icon.light .cards-icon-item-icon {
+  margin-top: 8px;
+}
+
+/* icon column is a third of the item row (bootstrap col-4, 20px gutter) */
+main .section.brand-gradient .cards-icon.light .cards-icon-item-icon img {
+  width: calc((100% + 20px) / 3 - 20px);
+  height: auto;
+  margin: 0 auto;
+}
+
+main .section.brand-gradient .cards-icon.light .cards-icon-item-label {
+  align-self: stretch;
+  margin: 0 0 8px;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 25.6px;
+  text-align: center;
+}
+
+/* stacked source: only the first column keeps its 8px bottom spacing */
+@media (width < 768px) {
+  main .section.brand-gradient .cards-icon.light .cards-icon-item:not(:first-child) .cards-icon-item-label {
+    margin-bottom: 0;
+  }
+}
+
+main .section.brand-gradient .cards-icon.light .cards-icon-item-label h4 {
+  margin: 8px 0;
+  color: var(--color-ink);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: 700;
+  line-height: var(--heading-line-height);
+}
+
+main .section.brand-gradient .cards-icon.light .cards-icon-item-label p {
+  margin: 0 0 16px;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 25.6px;
+}
+
+/* the former link text (block JS lifts the single link onto the whole item) */
+main .section.brand-gradient .cards-icon.light .cards-icon-item-link .cards-icon-item-label > p:last-child,
+main .section.brand-gradient .cards-icon.light .cards-icon-item-link .cards-icon-item-label > .prosemirror-editor:last-child p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0;
+  padding-bottom: 3px;
+  color: var(--color-navy);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+main .section.brand-gradient .cards-icon.light .cards-icon-item-link:is(:hover, :focus-visible) .cards-icon-item-label > p:last-child,
+main .section.brand-gradient .cards-icon.light .cards-icon-item-link:is(:hover, :focus-visible) .cards-icon-item-label > .prosemirror-editor:last-child p {
+  text-decoration: underline;
+}
+
+@media (width >= 768px) {
+  main .section.brand-gradient .cards-icon.light {
+    margin: 0;
+  }
+
+  main .section.brand-gradient .cards-icon.light ul:where(:not(li ul)) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  main .section.brand-gradient .cards-icon.light ul .cards-icon-item {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  main .section.brand-gradient .cards-icon.light .cards-icon-item:not(:last-child)::after {
+    inset: 50% -8px auto auto;
+    width: 1px;
+    height: 120px;
+    transform: translateY(-50%);
+  }
+}
+
+@media (width >= 1024px) {
+  main .section.brand-gradient .cards-icon.light ul:where(:not(li ul)) {
+    margin: 0 -16px;
+  }
+
+  main .section.brand-gradient .cards-icon.light ul .cards-icon-item {
+    padding: 0 16px;
+  }
+
+  main .section.brand-gradient .cards-icon.light .cards-icon-item-icon {
+    margin-top: 16px;
+  }
+
+  /* icon col-2, text col-8 of the item row (32px gutter) */
+  main .section.brand-gradient .cards-icon.light .cards-icon-item-icon img {
+    width: calc((100% + 32px) / 6 - 32px);
+  }
+
+  main .section.brand-gradient .cards-icon.light .cards-icon-item-label {
+    align-self: center;
+    width: calc((100% + 32px) * 2 / 3 - 32px);
+    margin-bottom: 16px;
+  }
+
+  main .section.brand-gradient .cards-icon.light .cards-icon-item-label h4 {
+    margin: 16px 0 8px;
+  }
+}
