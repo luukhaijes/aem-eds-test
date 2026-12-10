@@ -12,6 +12,7 @@ import columnsMediaParser from './parsers/columns-media.js';
 import accordionFaqParser from './parsers/accordion-faq.js';
 import ziggoCleanupTransformer from './transformers/ziggo-cleanup.js';
 import ziggoDmImagesTransformer from './transformers/ziggo-dm-images.js';
+import ziggoPageCorrectionsTransformer from './transformers/ziggo-page-corrections.js';
 import ziggoSectionsTransformer from './transformers/ziggo-sections.js';
 
 const PAGE_TEMPLATE = {
@@ -475,7 +476,7 @@ const sectionTransformers = [ziggoSectionsTransformer];
 const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
-const correctionTransformers = [];
+const correctionTransformers = [ziggoPageCorrectionsTransformer];
 const transformers = [ziggoCleanupTransformer, ziggoDmImagesTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
