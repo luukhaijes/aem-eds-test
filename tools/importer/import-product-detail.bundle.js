@@ -1460,6 +1460,61 @@ var CustomImportScript = (() => {
     }
   }
 
+  // tools/importer/transformers/ziggo-dm-images.js
+  var EMPTY_ALT_SENTINEL = "Image without alt text";
+  function isDynamicMediaImageUrl(urlStr) {
+    if (typeof urlStr !== "string") return false;
+    if (!/^(https?:\/\/|\/\/)/i.test(urlStr)) return false;
+    let u;
+    try {
+      u = new URL(urlStr, "https://x/");
+    } catch (e) {
+      return false;
+    }
+    if (u.pathname.startsWith("/is/image/")) return true;
+    if (/^delivery-p\d+-e\d+\.adobeaemcloud\.com$/.test(u.hostname) && /^\/adobe\/assets\/urn:[^/]+\/(original\/)?as\/[^/]+$/.test(u.pathname) && !/\.(mp4|m4v|mov|webm|m3u8|mpd)$/i.test(u.pathname)) return true;
+    return false;
+  }
+  function isScene7ContentUrl(urlStr) {
+    if (typeof urlStr !== "string" || !/^(https?:\/\/|\/\/)/i.test(urlStr)) return false;
+    try {
+      return new URL(urlStr, "https://x/").pathname.startsWith("/is/content/");
+    } catch (e) {
+      return false;
+    }
+  }
+  function onlyImageInLink(a, img) {
+    if (a.textContent.trim()) return false;
+    const media = a.querySelectorAll("img, video, iframe, svg");
+    return media.length === 1 && media[0] === img;
+  }
+  function transform2(hookName, element, payload) {
+    if (hookName !== "afterTransform") return;
+    const doc = element.ownerDocument;
+    [...element.querySelectorAll("img")].forEach((img) => {
+      const src = img.getAttribute("src") || "";
+      if (!isDynamicMediaImageUrl(src) && !isScene7ContentUrl(src)) return;
+      if (img.closest("table") && /metadata/i.test(img.closest("table").textContent.slice(0, 40))) return;
+      const alt = (img.getAttribute("alt") || "").trim();
+      const holder = img.parentElement && img.parentElement.tagName === "PICTURE" ? img.parentElement : img;
+      const link = img.closest("a");
+      if (link) {
+        if (!onlyImageInLink(link, img)) {
+          console.warn(`[ziggo-dm-images] Dynamic Media image left as <img> (link has other content): ${src}`);
+          return;
+        }
+        link.setAttribute("title", src);
+        link.textContent = alt || EMPTY_ALT_SENTINEL;
+        return;
+      }
+      const a = doc.createElement("a");
+      a.setAttribute("href", src);
+      if (alt) a.setAttribute("title", alt);
+      a.textContent = src;
+      holder.replaceWith(a);
+    });
+  }
+
   // tools/importer/transformers/ziggo-sections.js
   var MARKER_ATTR = "data-excat-section-id";
   var FIRST_ATTR = "data-excat-section-first";
@@ -1476,7 +1531,7 @@ var CustomImportScript = (() => {
     }
     return null;
   }
-  function transform2(hookName, element, payload) {
+  function transform3(hookName, element, payload) {
     const document = payload && payload.document || element.ownerDocument;
     const template = payload && payload.template || {};
     const sections = template.sections || [];
@@ -1983,11 +2038,11 @@ var CustomImportScript = (() => {
     "cards-teaser": parse9,
     "cards-pricing": parse10
   };
-  var sectionTransformers = [transform2];
+  var sectionTransformers = [transform3];
   var fragmentTransformers = [];
   var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
   var correctionTransformers = [];
-  var transformers = [transform, ...lateTransformers, ...correctionTransformers];
+  var transformers = [transform, transform2, ...lateTransformers, ...correctionTransformers];
   var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
   var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
   function executeTransformers(hookName, element, payload, list = transformers) {

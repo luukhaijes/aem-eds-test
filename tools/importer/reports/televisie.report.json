@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ziggo.nl/televisie",
   "path": "televisie",
-  "timestamp": "2026-12-09T22:29:38.969Z",
+  "timestamp": "2026-12-10T08:26:49.161Z",
   "title": "Televisie - TV & Streaming op één plek | Ziggo",
   "template": "category-landing",
   "blocks": [
@@ -22,5 +22,5 @@
     "accordion-faq",
     "embed-video"
   ],
-  "importScript": "98bf742e2de7"
+  "importScript": "9b866a4a1b38"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ziggo.nl/internet/smartwifi",
   "path": "internet/smartwifi",
-  "timestamp": "2026-12-09T22:49:03.119Z",
+  "timestamp": "2026-12-10T08:27:38.892Z",
   "title": "Slimme wifi-versterkers met SmartWifi | Ziggo",
   "template": "product-detail",
   "blocks": [
@@ -17,5 +17,5 @@
     "accordion-faq",
     "cards-icon"
   ],
-  "importScript": "113ca190b419"
+  "importScript": "2431fffb3f4e"
 }

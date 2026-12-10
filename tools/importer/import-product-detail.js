@@ -12,6 +12,7 @@ import embedVideoParser from './parsers/embed-video.js';
 import cardsTeaserParser from './parsers/cards-teaser.js';
 import cardsPricingParser from './parsers/cards-pricing.js';
 import ziggoCleanupTransformer from './transformers/ziggo-cleanup.js';
+import ziggoDmImagesTransformer from './transformers/ziggo-dm-images.js';
 import ziggoSectionsTransformer from './transformers/ziggo-sections.js';
 
 const PAGE_TEMPLATE = {
@@ -474,7 +475,7 @@ const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
 const correctionTransformers = [];
-const transformers = [ziggoCleanupTransformer, ...lateTransformers, ...correctionTransformers];
+const transformers = [ziggoCleanupTransformer, ziggoDmImagesTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
 // removes before transform, so a catalog template finds its targets in preprocess.
