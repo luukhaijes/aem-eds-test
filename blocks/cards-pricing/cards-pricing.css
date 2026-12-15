@@ -26,6 +26,42 @@
   list-style: none;
 }
 
+/*
+ * background: image behind the cards, full viewport width (breaks out of the
+ * centred section container) and anchored to the bottom at its natural
+ * proportions. main clips the horizontal overflow that 100vw
+ * causes when a vertical scrollbar is present.
+ */
+main:has(.cards-pricing.background) {
+  overflow-x: clip;
+}
+
+.cards-pricing.background {
+  position: relative;
+  isolation: isolate;
+  padding: 32px 0;
+}
+
+.cards-pricing .cards-pricing-background {
+  display: flex;
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.cards-pricing .cards-pricing-background picture {
+  display: block;
+  width: 100%;
+}
+
+.cards-pricing .cards-pricing-background img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* card */
 .cards-pricing .cards-pricing-card {
   display: flex;

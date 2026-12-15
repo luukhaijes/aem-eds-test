@@ -518,6 +518,13 @@ main .section.light-grey .default-content-wrapper .prosemirror-editor:has(h2) + 
   font-weight: 300;
 }
 
+/* has-background: Section Metadata `background` image, full width, centred, covering the section */
+main .section.has-background {
+  margin: 0;
+  padding: var(--section-spacing) 0;
+  background: var(--section-background-image) center center / cover no-repeat;
+}
+
 /* dark: whole section is light-on-dark (its blocks sit on the dark background) */
 main .section.dark {
   margin: 0;

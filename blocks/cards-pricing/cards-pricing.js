@@ -1,4 +1,5 @@
 import { createOptimizedPicture, decorateIcons } from '../../scripts/aem.js';
+import extractBackground from '../../scripts/block-background.js';
 
 const ICON_TOKEN = /(^|\s):([a-z][a-z0-9-]*[a-z0-9]):(?=\s|$)/g;
 // `:check:` means the default check mark (drawn by CSS), not an /icons/ file.
@@ -99,8 +100,11 @@ function decorateBody(body) {
  * Options: `horizontal` (image left of body), `with-image` (image on top).
  * In `with-image` the ribbon cell renders as badges under the heading: one badge per
  * paragraph, italic (<em>) text for the orange alternate badge.
+ * `background`: a row holding only an image becomes a full-width background behind the cards.
+ * With the option it can be any row; without it, the first row is used when it is image-only.
  */
 export default function decorate(block) {
+  const background = extractBackground(block, 'cards-pricing-background');
   const ul = document.createElement('ul');
   ul.className = 'cards-pricing-cards';
   // Only the default look gets the centred plan layout (orange name, dividers, large price).
@@ -145,4 +149,5 @@ export default function decorate(block) {
   decorateIcons(ul);
   watchIconErrors(ul);
   optimizePictures(block);
+  if (background) block.prepend(background);
 }
